@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends
 
 from .. import profiles as profile_manager
 from ..auth import verify_token
+from ..clients import ollama_client
 
 router = APIRouter(prefix="/api/profiles", dependencies=[Depends(verify_token)])
 
@@ -11,9 +12,11 @@ router = APIRouter(prefix="/api/profiles", dependencies=[Depends(verify_token)])
 @router.get("")
 async def list_profiles():
     all_profiles = profile_manager.list_profiles()
+    installed = ollama_client.list_models()
     return {
         "profiles": list(all_profiles.keys()),
         "active": profile_manager.get_active_profile_name(),
+        "installed_models": installed,
     }
 
 

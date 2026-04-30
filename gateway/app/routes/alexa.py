@@ -49,12 +49,16 @@ def _handle_status() -> dict:
 
     parts = []
     parts.append("Ollama is online." if ollama["ok"] else "Ollama is not reachable.")
+    if ollama["ok"]:
+        models = ollama.get("models", [])
+        if models:
+            parts.append(f"Models installed: {', '.join(models[:5])}.")
     parts.append("Home Assistant is online." if ha["ok"] else "Home Assistant is not reachable.")
     parts.append(f"Active profile: {profile_manager.get_active_profile_name()}.")
 
     return {
         "reply": " ".join(parts),
-        "card_text": f"Ollama: {ollama['detail']}\nHA: {ha['detail']}",
+        "card_text": f"Ollama: {ollama['detail']}\nHA: {ha['detail']}\nProfile: {profile_manager.get_active_profile_name()}",
         "should_end_session": False,
     }
 
@@ -62,7 +66,6 @@ def _handle_status() -> dict:
 def _handle_home_summary() -> dict:
     summary = home_assistant_client.summarize_home()
     voice_reply = home_assistant_client.format_voice_summary(summary)
-    # Build a plain-text card from the structured summary for display.
     card_lines = []
     for key in ("lights_on", "switches_on", "open_doors_windows", "cameras_unavailable", "motion_active"):
         items = summary.get(key, [])
@@ -96,11 +99,24 @@ def _handle_set_profile(profile_name: str) -> dict:
             "should_end_session": False,
         }
 
+    model = result.get("model", "unknown")
     return {
-        "reply": f"Switched to {profile_name} profile.",
+        "reply": f"Switched to {profile_name} profile using model {model}.",
         "profile_active": profile_name,
         "should_end_session": False,
     }
+
+
+def _build_ha_context() -> str | None:
+    """Build a short HA context string for the model, or None if unavailable."""
+    try:
+        summary = home_assistant_client.summarize_home()
+        if summary.get("error"):
+            return None
+        voice = home_assistant_client.format_voice_summary(summary)
+        return voice if voice and voice != "The house looks normal." else None
+    except Exception:
+        return None
 
 
 def _handle_chat(message: str, profile_name: str | None) -> dict:
@@ -114,7 +130,8 @@ def _handle_chat(message: str, profile_name: str | None) -> dict:
     if profile is None:
         profile = profile_manager.get_active_profile()
 
-    reply = ollama_client.chat(message, profile=profile)
+    ha_context = _build_ha_context()
+    reply = ollama_client.chat(message, profile=profile, context=ha_context)
     return {
         "reply": sanitize_for_voice(reply),
         "card_text": reply,

@@ -26,10 +26,10 @@ This file answers:
 ## Current Phase
 
 ```yaml
-current_phase: Phase 3 — Home Agent Gateway
+current_phase: Phase 5 — Ollama Integration
 current_status: complete
-last_completed_phase: Phase 3
-next_allowed_phase: Phase 4 — Home Assistant read-only integration
+last_completed_phase: Phase 5 (prompt 06)
+next_allowed_phase: Phase 6 — Tests and Local Simulation
 device_control_allowed: false
 ```
 
@@ -236,9 +236,9 @@ deferred
 | 1 | complete | GPT-5.4 | Builder | Yes |
 | 2 | complete | GPT-5.5 | Builder | Yes |
 | 3 | complete | GPT-5.5 | Builder | Yes |
-| 4 | pending | GPT-5.4 | Builder | Yes |
-| 5 | blocked | GPT-5.4 | Builder | Yes |
-| 6 | blocked | GPT-5.4 | Builder | Yes |
+| 4 | complete | GPT-5.4 | Builder | Yes |
+| 5 | complete | GPT-5.4 | Builder | Yes |
+| 6 | pending | GPT-5.4 | Builder | Yes |
 | 7 | blocked | Sonnet 4.6 or GPT-5.4 | Documentation finisher | Yes |
 | 8 | blocked | GPT-5.5 | Reviewer | Yes, if docs/memory updated |
 | 9 | deferred | GPT-5.5 + Opus 4.7 review | Safety reviewer | Yes, only after review |
@@ -570,8 +570,8 @@ git commit -m "phase4: add home assistant read only summary"
 ## Phase 5 — Ollama Local Model Integration
 
 ```yaml
-status: blocked
-blocked_until: Phase 4 complete
+status: complete
+blocked_until: Phase 4 complete (done)
 role: Builder
 recommended_model: GPT-5.4
 allowed_paths:
@@ -632,8 +632,8 @@ git commit -m "phase5: add ollama model profile integration"
 ## Phase 6 — Tests and Local Simulation
 
 ```yaml
-status: blocked
-blocked_until: Phase 5 complete
+status: pending
+blocked_until: Phase 5 complete (done)
 role: Builder
 recommended_model: GPT-5.4
 allowed_paths:
