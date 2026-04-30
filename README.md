@@ -70,3 +70,18 @@ python3 -m pytest
 ```
 
 The tests use local fixtures and mocked Home Assistant data where practical. They do not require Alexa credentials or real Home Assistant credentials.
+
+## Deployment
+
+Alexa-hosted Lambda cannot call `localhost`. The gateway must be reachable over HTTPS via a tunnel or public server.
+
+See **[docs/deployment.md](docs/deployment.md)** for full setup instructions covering:
+
+- Cloudflare Tunnel (recommended MVP)
+- Tailscale Funnel
+- ngrok (dev only)
+- VPS with Tailscale backhaul
+- Security requirements (bearer token, token rotation)
+- Setting Lambda environment variables
+- Testing the connection
+- Troubleshooting

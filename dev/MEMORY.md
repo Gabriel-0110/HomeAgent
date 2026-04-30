@@ -113,10 +113,10 @@ Notes:
 Update this after every completed phase.
 
 ```yaml
-current_phase: Phase 6
+current_phase: Phase 7
 status: complete
-last_completed_phase: Phase 6 — Tests and Local Simulation (prompt 10)
-next_recommended_phase: Phase 7 — Deployment / tunnel docs (prompt 08)
+last_completed_phase: Phase 7 — Deployment / Tunnel Documentation (prompt 08)
+next_recommended_phase: Phase 8 — Certification / privacy review (prompt 11)
 ```
 
 Phase checklist:
@@ -129,7 +129,7 @@ Phase checklist:
 [x] Phase 4 — Home Assistant read-only integration
 [x] Phase 5 — Ollama integration
 [x] Phase 6 — Local testing / simulation
-[ ] Phase 7 — Deployment / tunnel docs
+[x] Phase 7 — Deployment / tunnel docs
 [ ] Phase 8 — Certification / privacy review
 [x] Phase 9 — Device control (prompt 07, ENABLE_HOME_CONTROL=false default, allowlist-gated)
 ```
@@ -516,27 +516,31 @@ Cloudflare Tunnel → local Home Agent Gateway
 Possible alternatives:
 
 ```text
-[ ] Cloudflare Tunnel
-[ ] Tailscale Funnel
-[ ] ngrok for development only
-[ ] VPS with Tailscale backhaul
-[ ] AWS deployment later
+[x] Cloudflare Tunnel — documented in docs/deployment.md (recommended MVP)
+[x] Tailscale Funnel — documented in docs/deployment.md
+[x] ngrok for development only — documented in docs/deployment.md
+[x] VPS with Tailscale backhaul — documented in docs/deployment.md
+[ ] AWS deployment later — not yet documented
 ```
 
 Deployment status:
 
 ```yaml
-public_https_gateway_configured: false
-cloudflare_tunnel_configured: false
-tailscale_funnel_configured: false
-ngrok_configured: false
-gateway_token_required_publicly: false
+public_https_gateway_configured: false (user must set up tunnel)
+cloudflare_tunnel_configured: false (documented, not configured)
+tailscale_funnel_configured: false (documented, not configured)
+ngrok_configured: false (documented, not configured)
+gateway_token_required_publicly: documented (must be set for public access)
+deployment_guide_written: true (docs/deployment.md)
 ```
 
 Known deployment issues:
 
 ```text
-TODO
+- User must set up their own tunnel — no automated provisioning
+- Alexa-hosted Lambda 8s timeout means tunnel latency matters
+- Token rotation requires updating both Lambda env and gateway .env
+- Cloudflare Tunnel requires a Cloudflare-managed domain
 ```
 
 ---
@@ -1869,6 +1873,151 @@ Blocked paths:
 
 ---
 
+## 2026-04-30 — Codex — Phase 6: Tests and Local Simulation
+
+### Task requested
+
+Proceed with prompt 11 or any pending previous task. Prompt 11 is blocked until Phase 6 and deployment documentation are complete, so Phase 6 was completed first.
+
+### Work completed
+
+- Added Alexa event fixtures for launch, talk, home summary, agent status, set profile, repeat last response, and stop request.
+- Added `scripts/test_lambda_event.py` for local Lambda fixture execution.
+- Added `scripts/test_gateway.py` for local gateway endpoint checks.
+- Added pytest-style unit tests for config/profile loading, voice sanitization, and mocked Home Assistant summary parsing.
+- Added root `README.md` with local testing commands.
+- Marked Phase 6 complete and unblocked deployment/tunnel documentation.
+
+### Files changed
+
+- `README.md` — local testing commands.
+- `scripts/test_lambda_event.py` — local Lambda event runner.
+- `scripts/test_gateway.py` — gateway endpoint test script.
+- `tests/events/*.json` — Alexa request fixtures.
+- `tests/test_config.py` — config/profile loading tests.
+- `tests/test_ha_summary.py` — mocked Home Assistant summary tests.
+- `tests/test_profiles.py` — profile manager tests.
+- `tests/test_voice.py` — voice sanitizer tests.
+- `dev/MEMORY.md` — Phase 6 history and handoff.
+- `dev/TASKS.md` — Phase 6 marked complete, deployment docs unblocked.
+
+### Findings
+
+- Local Lambda invocation currently requires `ask-sdk-core`; without it, the script exits cleanly with install guidance.
+- `pytest` is not installed in the system Python, so pytest tests were added but not executed in this environment.
+- Existing unrelated working-tree changes remain in Lambda, gateway device-control files, and control-file state; they were not included in the Phase 6 commit.
+
+### Issues fixed
+
+- Added local test coverage and simulation scripts so Alexa and gateway flows can be exercised without the Alexa Developer Console.
+- Added test commands to the root README.
+
+### Issues still open
+
+- Install test dependencies locally before running full pytest: `python3 -m pip install pytest`.
+- Install Lambda dependencies before local Lambda execution: `python3 -m pip install -r lambda/requirements.txt`.
+- Prompt 11 certification/privacy cleanup remains blocked until deployment/tunnel docs are complete.
+
+### Tests/checks run
+
+```bash
+python3 -m compileall lambda gateway scripts
+for f in tests/events/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
+python3 scripts/test_lambda_event.py tests/events/launch_request.json || true
+python3 -m pytest || true
+git diff --check
+git status --short --untracked-files=all
+```
+
+### Test/check results
+
+```text
+compileall: passed
+event fixture JSON validation: passed
+lambda runner: cleanly reported missing ask-sdk-core dependency
+pytest: unavailable in system Python
+diff check: clean
+```
+
+### Next recommended step
+
+Proceed to Phase 7 — Deployment / Tunnel Documentation, then prompt 11 certification/privacy cleanup.
+
+### Notes for next agent
+
+- Keep prompt 11 blocked until deployment docs explain HTTPS exposure and bearer-token protection for the public gateway.
+- Do not mix uncommitted device-control work into testing/docs commits.
+
+## Handoff
+
+### Completed
+
+- Phase 6 — Tests and Local Simulation
+
+### Files changed
+
+- `README.md`
+- `scripts/test_lambda_event.py`
+- `scripts/test_gateway.py`
+- `tests/events/*.json`
+- `tests/test_config.py`
+- `tests/test_ha_summary.py`
+- `tests/test_profiles.py`
+- `tests/test_voice.py`
+- `dev/MEMORY.md`
+- `dev/TASKS.md`
+
+### Tests/checks run
+
+- `python3 -m compileall lambda gateway scripts`
+- `python3 -m json.tool` for all `tests/events/*.json`
+- `python3 scripts/test_lambda_event.py tests/events/launch_request.json || true`
+- `python3 -m pytest || true`
+- `git diff --check`
+
+### Test/check results
+
+- Compile and JSON checks passed
+- Lambda runner gave expected missing `ask-sdk-core` install guidance
+- Pytest was not installed
+- Diff whitespace check passed
+
+### Issues found
+
+- Prompt 11 remains blocked until Phase 7 deployment/tunnel documentation is complete.
+
+### Issues fixed
+
+- Added local Alexa/gateway test harness and README test instructions.
+
+### Issues still open
+
+- Install dependencies to run full local Lambda and pytest suites.
+- Existing unrelated dirty files remain in the worktree.
+
+### Commit status
+
+- Ready to commit: Phase 6 files only.
+
+### Next recommended prompt
+
+```text
+Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
+
+Work only on: Phase 7 — Deployment / Tunnel Documentation.
+
+Role: Documentation finisher.
+
+Allowed paths:
+- docs/
+- README.md
+- .env.example
+- dev/MEMORY.md
+- dev/TASKS.md
+```
+
+---
+
 ### 2026-04-30 — Claude Opus 4.6 — Phase 6: Tests and Local Simulation
 
 #### Task requested
@@ -2007,130 +2156,197 @@ Allowed paths:
 Document how Alexa-hosted Lambda reaches the local gateway. Cover Cloudflare Tunnel, Tailscale Funnel, ngrok. Include HTTPS requirement, bearer token requirement, troubleshooting, and test curl commands.
 ```
 
+---
+
+## Handoff — Prompt 12 — Final Integration Pass
+
+### Completed
+- Ran full Python syntax check (`python -m compileall`) across all 17 `.py` files — zero errors
+- Validated all JSON files: en-US.json, model_profiles.json, home_control_allowlist.json — all well-formed
+- Verified invocation name is exactly `home agent`
+- Verified all required Alexa intents present in model and Lambda handlers registered
+- Verified Lambda `build_payload()` schema matches gateway `alexa_message()` expectations
+- Verified `ENABLE_HOME_CONTROL=false` and `HOME_CONTROL_DRY_RUN=true` as defaults
+- Verified voice truncation at 1200 characters works correctly
+- Scanned for literal secrets in Lambda, config, auth — none found
+- Fixed `.env.example` to include `HOME_CONTROL_ALLOWED_DOMAINS` and `HOME_CONTROL_ALLOWLIST` (were missing)
+- Expanded `.gitignore` to cover `.env`, `*.env`, `*.pem`, `*.key`, `__pycache__/`, `*.pyc`, `.venv/`, `venv/`
+
+### Files changed
+- `.env.example` — added HOME_CONTROL_ALLOWED_DOMAINS and HOME_CONTROL_ALLOWLIST
+- `.gitignore` — added .env, *.pem, *.key, __pycache__, *.pyc, .venv patterns
+- `dev/TASKS.md` — updated current_phase to Phase 12 complete
+
+### Tests/checks run
+- `python -m compileall lambda/ gateway/ scripts/`
+- `python -m json.tool` on all JSON config and model files
+- `git diff --check` (whitespace check)
+- Schema alignment assertion (Lambda payload keys ↔ gateway schema)
+- Voice truncation check
+- Safety defaults check (ENABLE_HOME_CONTROL, HOME_CONTROL_DRY_RUN)
+- .env.example completeness check
+- Invocation name check
+- Intent coverage check
+- Literal secrets scan
+
+### Test/check results
+- All 17 Python files compile without errors
+- All JSON files valid
+- Invocation name: PASS (`home agent`)
+- Intent coverage: PASS (all 5 custom intents + 3 AMAZON intents)
+- Schema alignment: PASS
+- Voice truncation: PASS
+- Safety defaults: PASS
+- .env.example completeness: PASS (after fix)
+- Secrets scan: PASS
+
+### Issues found
+- `.env.example` was missing `HOME_CONTROL_ALLOWED_DOMAINS` and `HOME_CONTROL_ALLOWLIST` added in Phase 7
+- `.gitignore` was missing `.env` and Python build artifact patterns
+
+### Issues fixed
+- Both gaps above fixed in this pass
+
+### Issues still open
+- Alexa console build not run — interaction model JSON validates locally but Alexa skill build could surface NLU errors
+- No live HA test — smoke tests use local allowlist only; production test requires real HA + token
+- Alexa-hosted Lambda cannot reach `localhost` — requires HTTPS tunnel (prompt 08 pending)
+- Lambda 8-second timeout tight for Ollama round-trip — recommend fast model profile at runtime
+- Prompts 08 (deployment/tunnel), 09 (README docs), 10 (tests/local sim), 11 (certification/privacy), 13 (cross-agent reviewer) are all still pending
+
+### Recommended next step
+Run prompt 13 — Cross-Agent Code Reviewer — for a final independent review before deployment. Or run prompt 08 (deployment/tunnel docs) if tunnel setup is the priority.
+
+### Warnings for next agent
+- Do NOT enable device control by default — `ENABLE_HOME_CONTROL` must remain `false` unless user explicitly enables it
+- Lambda must use HTTPS URL for gateway (not http://localhost)
+- The `SetModelProfileIntent` is the correct intent name — `SetProfileIntent` is NOT used anywhere
+- The `tests/` directory has events JSON but no pytest test files — prompt 10 would add those
 
 ---
 
-## 2026-04-30 — Codex — Phase 6 Addendum: Alexa Fixtures and README
+### 2026-04-30 — Claude Opus 4.6 — Phase 7: Deployment / Tunnel Documentation
 
-### Task requested
+#### Task requested
 
-Proceed with prompt 11 or any pending previous task. Prompt 11 is blocked until deployment documentation is complete, so the remaining Phase 6 local simulation pieces were finalized first.
+Document how Alexa-hosted Lambda reaches the local gateway securely. Cover all tunnel options, security, Lambda env vars, testing, and troubleshooting.
 
-### Work completed
+#### Work completed
 
-- Added Alexa event fixtures for launch, talk, home summary, agent status, set profile, repeat last response, and stop request.
-- Added `scripts/test_lambda_event.py` for local Lambda fixture execution.
-- Added root `README.md` with local testing commands for syntax checks, fixture validation, Lambda simulation, gateway checks, Home Assistant helper checks, and pytest.
+- Created `docs/deployment.md` — comprehensive deployment guide covering:
+  - Why Lambda can't call localhost (architecture diagram)
+  - Cloudflare Tunnel (recommended MVP): full setup with cloudflared, DNS, config.yml
+  - Tailscale Funnel: setup and limitations
+  - ngrok: dev-only, with caveats
+  - VPS with Tailscale backhaul: permanent setup option
+  - Security: bearer token mandatory, token generation, rotation procedure
+  - Setting Lambda environment variables in Alexa Developer Console
+  - Testing the connection: health, message, and Alexa voice tests
+  - Troubleshooting: Lambda timeout, SSL errors, HA unreachable, Ollama unreachable, model not installed, generic errors, CORS confusion, localhost unreachable
+- Updated `README.md` with deployment section linking to `docs/deployment.md`
+- Updated `.env.example` with Alexa Lambda variable documentation
 
-### Files changed
+#### Files changed
 
-- `README.md` — local testing instructions.
-- `scripts/test_lambda_event.py` — local Lambda event runner.
-- `tests/events/*.json` — Alexa request fixtures.
-- `dev/MEMORY.md` — Phase 6 addendum handoff.
+- `docs/deployment.md` — new (comprehensive deployment guide)
+- `README.md` — added deployment section
+- `.env.example` — added Lambda env var documentation
+- `dev/MEMORY.md` — deployment memory, phase status, handoff
+- `dev/TASKS.md` — Phase 7 complete, Phase 8 pending
 
-### Findings
+#### Issues fixed
 
-- Local Lambda invocation requires `ask-sdk-core`; without it, the script exits cleanly with install guidance.
-- `pytest` is not installed in the system Python used by this session.
-- Prompt 11 certification/privacy cleanup remains blocked until Phase 7 deployment/tunnel documentation is complete.
+- Deployment / Tunnel Memory section fully documented
+- Phase 7 task list complete
 
-### Issues fixed
+#### Issues still open
 
-- Added the missing Alexa fixture files and Lambda local runner for Phase 6.
-- Added root README local testing commands.
+- KI-004: Manifest placeholder descriptions
+- KI-005: Tunnel must be user-configured (documented but not automated)
+- KI-006: 8s Lambda timeout (documented in troubleshooting)
+- KI-007: AMAZON.SearchQuery limitations
+- Alexa console build not run
 
-### Issues still open
-
-- Install Lambda dependencies before local Lambda execution: `python3 -m pip install -r lambda/requirements.txt`.
-- Install pytest before running pytest checks: `python3 -m pip install pytest`.
-
-### Tests/checks run
+#### Tests/checks run
 
 ```bash
-python3 -m compileall lambda gateway scripts
-for f in tests/events/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
-python3 scripts/test_lambda_event.py tests/events/launch_request.json || true
-python3 -m pytest || true
 git diff --check
+git status --short
+grep for actual secret values in docs/deployment.md
 ```
 
-### Test/check results
+#### Test/check results
 
 ```text
-compileall: passed
-event fixture JSON validation: passed
-lambda runner: cleanly reported missing ask-sdk-core dependency
-pytest: unavailable in system Python
-diff check: clean
+Whitespace: clean
+Secrets: none (only placeholders)
 ```
 
-### Next recommended step
+#### Next recommended step
 
-Proceed to Phase 7 — Deployment / Tunnel Documentation, then prompt 11 certification/privacy cleanup.
+Proceed to Phase 8 — Certification / Privacy Review (prompt 11).
 
-### Notes for next agent
+#### Notes for next agent
 
-- Do not mix the unrelated dirty device-control/Lambda/control-file work into docs or certification commits.
+- Phase 8 allowed paths: `docs/`, `README.md`, `dev/MEMORY.md`, `dev/TASKS.md`
+- Phase 8 is a review phase — no new features
+- The reviewer should check: invocation name, interaction model, Lambda error handling, voice response safety, gateway auth, HA token handling, logging, public endpoint security
+
+---
 
 ## Handoff
 
 ### Completed
 
-- Phase 6 addendum — Alexa fixtures, Lambda local runner, README test instructions
+- Phase 7 — Deployment / Tunnel Documentation
 
 ### Files changed
 
-- `README.md`
-- `scripts/test_lambda_event.py`
-- `tests/events/*.json`
-- `dev/MEMORY.md`
+- `docs/deployment.md` — new
+- `README.md` — deployment section added
+- `.env.example` — Lambda env documentation added
+- `dev/MEMORY.md` — updated
+- `dev/TASKS.md` — updated
 
 ### Tests/checks run
 
-- `python3 -m compileall lambda gateway scripts`
-- `python3 -m json.tool` for all `tests/events/*.json`
-- `python3 scripts/test_lambda_event.py tests/events/launch_request.json || true`
-- `python3 -m pytest || true`
-- `git diff --check`
+- `git diff --check` — clean
+- Secret scan — clean
 
 ### Test/check results
 
-- Compile and JSON checks passed
-- Lambda runner gave expected missing `ask-sdk-core` install guidance
-- Pytest was not installed
-- Diff whitespace check passed
+- All checks pass
 
 ### Issues found
 
-- Prompt 11 remains blocked until Phase 7 deployment/tunnel documentation is complete.
+- None new
 
 ### Issues fixed
 
-- Added missing local Lambda simulation fixtures and README commands.
+- Deployment guide complete
 
 ### Issues still open
 
-- Install dependencies to run full local Lambda and pytest suites.
-- Existing unrelated dirty files remain in the worktree.
+- KI-004, KI-005, KI-006, KI-007
 
 ### Commit status
 
-- Ready to commit: Phase 6 addendum files only.
+- Ready to commit: `docs/deployment.md`, `README.md`, `.env.example`, `dev/MEMORY.md`, `dev/TASKS.md`
 
 ### Next recommended prompt
 
 ```text
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
-Work only on: Phase 7 — Deployment / Tunnel Documentation.
+Work only on: Phase 8 — Certification / Privacy Review (prompt 11).
 
-Role: Documentation finisher.
+Role: Reviewer.
 
 Allowed paths:
 - docs/
 - README.md
-- .env.example
 - dev/MEMORY.md
 - dev/TASKS.md
+
+Review the full project for Alexa certification readiness, privacy, and security. Do not implement new features. Report pass/fail and required fixes.
 ```

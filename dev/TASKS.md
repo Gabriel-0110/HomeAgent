@@ -26,11 +26,11 @@ This file answers:
 ## Current Phase
 
 ```yaml
-current_phase: Phase 6 — Tests and Local Simulation (prompt 10)
+current_phase: Phase 12 — Final Integration Pass (prompt 12)
 current_status: complete
-last_completed_phase: Phase 6 / prompt 10
-next_allowed_phase: Phase 7 — Deployment / Tunnel Documentation (prompt 08)
-device_control_allowed: true  # implemented but requires ENABLE_HOME_CONTROL=true at runtime; default=false
+last_completed_phase: Phase 12 / prompt 12
+next_allowed_phase: Phase 13 — Cross-Agent Code Reviewer (prompt 13)
+device_control_allowed: true  # implemented; requires ENABLE_HOME_CONTROL=true at runtime; default=false
 ```
 
 ---
@@ -239,8 +239,8 @@ deferred
 | 4 | complete | GPT-5.4 | Builder | Yes |
 | 5 | complete | GPT-5.4 | Builder | Yes |
 | 6 | complete | GPT-5.4 | Builder | Yes |
-| 7 | pending | Sonnet 4.6 or GPT-5.4 | Documentation finisher | Yes |
-| 8 | blocked | GPT-5.5 | Reviewer | Yes, if docs/memory updated |
+| 7 | complete | Sonnet 4.6 or GPT-5.4 | Documentation finisher | Yes |
+| 8 | pending | GPT-5.5 | Reviewer | Yes, if docs/memory updated |
 | 9 | deferred | GPT-5.5 + Opus 4.7 review | Safety reviewer | Yes, only after review |
 
 ---
@@ -694,7 +694,7 @@ git commit -m "phase6: add local alexa and gateway tests"
 ## Phase 7 — Deployment / Tunnel Documentation
 
 ```yaml
-status: pending
+status: complete
 blocked_until: Phase 6 complete (done)
 role: Documentation finisher
 recommended_model: Claude Sonnet 4.6 or GPT-5.4
@@ -750,8 +750,8 @@ git commit -m "docs: add gateway deployment and tunnel guide"
 ## Phase 8 — Certification / Privacy Review
 
 ```yaml
-status: blocked
-blocked_until: Phase 6 and Phase 7 complete
+status: pending
+blocked_until: Phase 6 and Phase 7 complete (both done)
 role: Reviewer
 recommended_model: GPT-5.5
 premium_review_model: Claude Opus 4.7
