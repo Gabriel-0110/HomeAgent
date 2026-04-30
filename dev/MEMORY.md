@@ -1645,3 +1645,125 @@ Allowed paths:
 
 Add test event fixtures, Lambda local simulation script, gateway test script, and pytest tests where practical. Update dev/MEMORY.md and dev/TASKS.md.
 ```
+
+---
+
+## 2026-04-30 — Codex — Phase 4 Finalization
+
+### Task requested
+
+Finish Phase 4 — Home Assistant read-only integration.
+
+### Work completed
+
+- Verified the committed Home Assistant client implements read-only `GET /api/` health checks and `GET /api/states`.
+- Verified read-only summary coverage: lights on, switches on, unavailable entities, open doors/windows/contact sensors, unavailable cameras, motion sensors, and climate state/current temperature.
+- Verified safe voice formatting for missing config and unreachable Home Assistant.
+- Added `scripts/test_ha_client.py` as the Phase 4 local test script.
+- Marked the Phase 4 task block complete in `dev/TASKS.md`.
+
+### Files changed
+
+- `scripts/test_ha_client.py` — new local Home Assistant client test helper.
+- `dev/TASKS.md` — Phase 4 checklist marked complete.
+- `dev/MEMORY.md` — Phase 4 finalization handoff.
+
+### Findings
+
+- The read-only Phase 4 implementation was already present in committed gateway code.
+- A separate uncommitted diff in `gateway/app/clients/home_assistant_client.py` adds device-control helpers and `POST /api/services/*` logic. That is outside Phase 4 and was intentionally not staged.
+
+### Issues fixed
+
+- Phase 4 lacked a committed sample test script.
+- `dev/TASKS.md` still showed the Phase 4 task block as pending even though the implementation existed.
+
+### Issues still open
+
+- Live Home Assistant testing still requires `HOME_ASSISTANT_URL` and `HOME_ASSISTANT_TOKEN` at runtime.
+- Device-control work must remain out of MVP/Phase 4 and should only proceed under the later safety-controlled phase.
+
+### Tests/checks run
+
+```bash
+python3 -m py_compile scripts/test_ha_client.py
+python3 -m compileall gateway
+python3 -m json.tool gateway/config/model_profiles.json >/dev/null
+python3 scripts/test_ha_client.py || true
+rg -n "POST|call_service|/api/services" gateway/app/clients/home_assistant_client.py
+git diff --check
+git status --short --untracked-files=all
+```
+
+### Test/check results
+
+```text
+py_compile: ok
+compileall: ok
+model_profiles.json: valid
+test_ha_client.py: missing-token paths return safe not-configured output
+read-only safety scan: committed Phase 4 code has no service-call endpoint; current unstaged working tree contains later device-control code and was not committed
+git diff --check: clean
+```
+
+### Next recommended step
+
+Cleanly separate or review the uncommitted device-control work before continuing, then proceed with Phase 6 local testing if Phase 5 is accepted.
+
+### Notes for next agent
+
+- Do not commit `gateway/app/clients/home_assistant_client.py` while it contains device-control additions unless the user explicitly starts the safe device-control phase.
+- Phase 4 committed scope should remain read-only.
+
+## Handoff
+
+### Completed
+
+- Phase 4 — Home Assistant Read-only Integration finalization
+
+### Files changed
+
+- `scripts/test_ha_client.py` — added local HA client test script
+- `dev/TASKS.md` — marked Phase 4 tasks/done criteria complete
+- `dev/MEMORY.md` — added Phase 4 finalization entry and handoff
+
+### Tests/checks run
+
+- `python3 -m py_compile scripts/test_ha_client.py`
+- `python3 -m compileall gateway`
+- `python3 -m json.tool gateway/config/model_profiles.json >/dev/null`
+- `python3 scripts/test_ha_client.py || true`
+- `git diff --check`
+
+### Test/check results
+
+- Python syntax checks passed
+- JSON validation passed
+- Local HA script returns safe not-configured output without a token
+- Diff whitespace check passed
+
+### Issues found
+
+- Uncommitted device-control code is present in `gateway/app/clients/home_assistant_client.py`; it is out of scope for Phase 4.
+
+### Issues fixed
+
+- Added Phase 4 local test script
+- Marked Phase 4 task block complete
+
+### Issues still open
+
+- Live Home Assistant testing requires a real token and URL
+- Device-control work needs separate safety review before any commit
+
+### Commit status
+
+- Ready to commit: `scripts/test_ha_client.py`, `dev/TASKS.md`, `dev/MEMORY.md`
+
+### Next recommended prompt
+
+```text
+Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
+
+Review the uncommitted device-control changes only. Do not commit them unless they match the safe device-control phase requirements.
+```

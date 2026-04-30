@@ -506,7 +506,7 @@ git commit -m "phase3: add home agent gateway skeleton"
 ## Phase 4 — Home Assistant Read-only Integration
 
 ```yaml
-status: pending
+status: complete
 blocked_until: Phase 3 complete (done)
 role: Builder
 recommended_model: GPT-5.4
@@ -527,18 +527,18 @@ Implement safe read-only Home Assistant state reading and summarization.
 
 ### Tasks
 
-- [ ] Add Home Assistant client
-- [ ] Implement health check
-- [ ] Implement `GET /api/states`
-- [ ] Summarize lights currently on
-- [ ] Summarize switches/plugs currently on
-- [ ] Summarize unavailable entities
-- [ ] Summarize open doors/windows/contact sensors
-- [ ] Summarize unavailable cameras
-- [ ] Summarize climate states
-- [ ] Keep device control disabled
-- [ ] Add tests or sample script
-- [ ] Update `MEMORY.md`
+- [x] Add Home Assistant client
+- [x] Implement health check
+- [x] Implement `GET /api/states`
+- [x] Summarize lights currently on
+- [x] Summarize switches/plugs currently on
+- [x] Summarize unavailable entities
+- [x] Summarize open doors/windows/contact sensors
+- [x] Summarize unavailable cameras
+- [x] Summarize climate states
+- [x] Keep device control disabled
+- [x] Add tests or sample script
+- [x] Update `MEMORY.md`
 
 ### Required checks
 
@@ -551,12 +551,12 @@ git status --short
 
 ### Done when
 
-- [ ] Home Assistant can be configured by env
-- [ ] Missing config returns a safe message
-- [ ] Unreachable Home Assistant returns a safe message
-- [ ] No service calls are made
-- [ ] `MEMORY.md` updated
-- [ ] Safe commit created or skipped with reason
+- [x] Home Assistant can be configured by env
+- [x] Missing config returns a safe message
+- [x] Unreachable Home Assistant returns a safe message
+- [x] No service calls are made
+- [x] `MEMORY.md` updated
+- [x] Safe commit created or skipped with reason
 
 ### Suggested commit
 
