@@ -1,0 +1,14 @@
+{
+  "default": {
+    "provider": "ollama",
+    "model": "llama3.1:8b",
+    "temperature": 0.4,
+    "system_prompt": "You are Home Agent, a concise voice assistant for Home Assistant. Answer naturally for Alexa speech. Keep responses short, direct, and useful."
+  },
+  "fast": {
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "temperature": 0.3,
+    "system_prompt": "You are Home Agent in fast mode. Be brief, practical, and action-oriented."
+  }
+}
