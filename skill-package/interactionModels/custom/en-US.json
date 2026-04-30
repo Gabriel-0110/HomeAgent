@@ -1,13 +1,130 @@
 {
   "interactionModel": {
     "languageModel": {
+      "invocationName": "home agent",
       "intents": [
         {
-          "name": "AMAZON.CancelIntent",
-          "samples": []
+          "name": "TalkToAgentIntent",
+          "slots": [
+            {
+              "name": "userMessage",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "{userMessage}",
+            "ask {userMessage}",
+            "ask about {userMessage}",
+            "tell me {userMessage}",
+            "tell me about {userMessage}",
+            "I want to know {userMessage}",
+            "I want to know about {userMessage}",
+            "can you tell me {userMessage}",
+            "what about {userMessage}",
+            "what do you think about {userMessage}",
+            "I need help with {userMessage}",
+            "help me with {userMessage}",
+            "I have a question about {userMessage}",
+            "question about {userMessage}",
+            "say {userMessage}",
+            "look up {userMessage}",
+            "find out {userMessage}",
+            "figure out {userMessage}",
+            "do you know {userMessage}",
+            "do you know about {userMessage}",
+            "talk to me about {userMessage}",
+            "explain {userMessage}",
+            "how about {userMessage}",
+            "please {userMessage}",
+            "I was wondering {userMessage}",
+            "could you {userMessage}"
+          ]
+        },
+        {
+          "name": "HomeSummaryIntent",
+          "slots": [],
+          "samples": [
+            "give me a house summary",
+            "summarize the house",
+            "what is going on at home",
+            "what's going on at home",
+            "home summary",
+            "house summary",
+            "how is the house",
+            "how's the house",
+            "what's the status of the house",
+            "what is the status of the house",
+            "what lights are on",
+            "are any lights on",
+            "is anything on",
+            "what's happening at home",
+            "what is happening at home",
+            "give me a status update",
+            "status update",
+            "house status",
+            "home status"
+          ]
+        },
+        {
+          "name": "AgentStatusIntent",
+          "slots": [],
+          "samples": [
+            "agent status",
+            "what is the agent status",
+            "what's the agent status",
+            "are you connected",
+            "is the agent running",
+            "is the gateway running",
+            "gateway status",
+            "check status",
+            "system status",
+            "health check",
+            "are you online",
+            "is everything connected"
+          ]
+        },
+        {
+          "name": "SetModelProfileIntent",
+          "slots": [
+            {
+              "name": "profileName",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "switch to {profileName} profile",
+            "use {profileName} profile",
+            "set profile to {profileName}",
+            "change profile to {profileName}",
+            "use the {profileName} model",
+            "switch to {profileName} model",
+            "switch to {profileName}",
+            "use {profileName}"
+          ]
+        },
+        {
+          "name": "RepeatLastResponseIntent",
+          "slots": [],
+          "samples": [
+            "repeat that",
+            "say that again",
+            "what did you say",
+            "what was that",
+            "repeat",
+            "again",
+            "come again",
+            "can you repeat that",
+            "please repeat",
+            "one more time",
+            "say it again"
+          ]
         },
         {
           "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
           "samples": []
         },
         {
@@ -15,29 +132,15 @@
           "samples": []
         },
         {
-          "slots": [],
-          "name": "HelloWorldIntent",
-          "samples": [
-            "hello",
-            "how are you",
-            "say hi world",
-            "say hi",
-            "hi",
-            "say hello world",
-            "say hello"
-          ]
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
         },
         {
           "name": "AMAZON.NavigateHomeIntent",
           "samples": []
-        },
-        {
-          "name": "AMAZON.FallbackIntent",
-          "samples": []
         }
       ],
-      "types": [],
-      "invocationName": "change me"
+      "types": []
     }
   }
 }

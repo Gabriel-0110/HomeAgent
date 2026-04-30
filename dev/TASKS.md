@@ -26,10 +26,10 @@ This file answers:
 ## Current Phase
 
 ```yaml
-current_phase: Phase 0 — Project inspection
-current_status: pending
-last_completed_phase: none
-next_allowed_phase: Phase 0 only
+current_phase: Phase 1 — Alexa interaction model
+current_status: complete
+last_completed_phase: Phase 1
+next_allowed_phase: Phase 2 — Alexa-hosted Python Lambda
 device_control_allowed: false
 ```
 
@@ -232,9 +232,9 @@ deferred
 
 | Phase | Status | Primary model | Role | Commit expected? |
 |---:|---|---|---|---|
-| 0 | pending | GPT-5.5 | Architect | Yes, MEMORY/TASKS only if changed |
-| 1 | blocked | GPT-5.4 | Builder | Yes |
-| 2 | blocked | GPT-5.5 | Builder | Yes |
+| 0 | complete | GPT-5.5 | Architect | Yes, MEMORY/TASKS only if changed |
+| 1 | complete | GPT-5.4 | Builder | Yes |
+| 2 | pending | GPT-5.5 | Builder | Yes |
 | 3 | blocked | GPT-5.5 | Builder | Yes |
 | 4 | blocked | GPT-5.4 | Builder | Yes |
 | 5 | blocked | GPT-5.4 | Builder | Yes |
@@ -250,7 +250,7 @@ deferred
 ## Phase 0 — Project Inspection / Plan Only
 
 ```yaml
-status: pending
+status: complete
 role: Architect
 recommended_model: GPT-5.5
 allowed_paths:
@@ -312,8 +312,8 @@ git commit -m "phase0: inspect project and update shared memory"
 ## Phase 1 — Alexa Interaction Model
 
 ```yaml
-status: blocked
-blocked_until: Phase 0 complete
+status: complete
+blocked_until: Phase 0 complete (done)
 role: Builder
 recommended_model: GPT-5.4
 allowed_paths:
@@ -374,8 +374,8 @@ git commit -m "phase1: add home agent interaction model"
 ## Phase 2 — Alexa-hosted Python Lambda Backend
 
 ```yaml
-status: blocked
-blocked_until: Phase 1 complete
+status: pending
+blocked_until: Phase 1 complete (done)
 role: Builder
 recommended_model: GPT-5.5
 allowed_paths:
