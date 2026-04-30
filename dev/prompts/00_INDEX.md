@@ -12,3 +12,6 @@
 - [10_tests_and_local_simulation.md](./10_tests_and_local_simulation.md) — Prompt 10 — Add Tests and Local Simulation
 - [11_certification_privacy_cleanup.md](./11_certification_privacy_cleanup.md) — Prompt 11 — Certification/Privacy Cleanup
 - [12_final_integration_pass.md](./12_final_integration_pass.md) — Prompt 12 — Final Integration Pass
+- [13_cross_agent_code_reviewer.md](./13_cross_agent_code_reviewer.md) — Prompt 13 — Cross-Agent Code Reviewer
+- [14_reconciliation_pass.md](./14_reconciliation_pass.md) — Prompt 14 — Reconciliation Pass (Memory / Git / Bootstrap Paths)
+- [15_phase9_safety_review.md](./15_phase9_safety_review.md) — Prompt 15 — Phase 9 Device Control Safety Review
