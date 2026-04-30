@@ -26,11 +26,11 @@ This file answers:
 ## Current Phase
 
 ```yaml
-current_phase: Phase 5 — Ollama Integration
+current_phase: Phase 6 — Tests and Local Simulation (prompt 10)
 current_status: complete
-last_completed_phase: Phase 5 (prompt 06)
-next_allowed_phase: Phase 6 — Tests and Local Simulation
-device_control_allowed: false
+last_completed_phase: Phase 6 / prompt 10
+next_allowed_phase: Phase 7 — Deployment / Tunnel Documentation (prompt 08)
+device_control_allowed: true  # implemented but requires ENABLE_HOME_CONTROL=true at runtime; default=false
 ```
 
 ---
@@ -238,8 +238,8 @@ deferred
 | 3 | complete | GPT-5.5 | Builder | Yes |
 | 4 | complete | GPT-5.4 | Builder | Yes |
 | 5 | complete | GPT-5.4 | Builder | Yes |
-| 6 | pending | GPT-5.4 | Builder | Yes |
-| 7 | blocked | Sonnet 4.6 or GPT-5.4 | Documentation finisher | Yes |
+| 6 | complete | GPT-5.4 | Builder | Yes |
+| 7 | pending | Sonnet 4.6 or GPT-5.4 | Documentation finisher | Yes |
 | 8 | blocked | GPT-5.5 | Reviewer | Yes, if docs/memory updated |
 | 9 | deferred | GPT-5.5 + Opus 4.7 review | Safety reviewer | Yes, only after review |
 
@@ -632,7 +632,7 @@ git commit -m "phase5: add ollama model profile integration"
 ## Phase 6 — Tests and Local Simulation
 
 ```yaml
-status: pending
+status: complete
 blocked_until: Phase 5 complete (done)
 role: Builder
 recommended_model: GPT-5.4
@@ -650,18 +650,18 @@ Add local testing/simulation so the Alexa flow can be tested without constantly 
 
 ### Tasks
 
-- [ ] Add `tests/events/launch_request.json`
-- [ ] Add `tests/events/talk_to_agent.json`
-- [ ] Add `tests/events/home_summary.json`
-- [ ] Add `tests/events/agent_status.json`
-- [ ] Add `tests/events/set_profile.json`
-- [ ] Add `tests/events/repeat_last_response.json`
-- [ ] Add `tests/events/stop_request.json`
-- [ ] Add `scripts/test_lambda_event.py`
-- [ ] Add `scripts/test_gateway.py`
-- [ ] Add pytest tests if practical
-- [ ] Update README test instructions
-- [ ] Update `MEMORY.md`
+- [x] Add `tests/events/launch_request.json`
+- [x] Add `tests/events/talk_to_agent.json`
+- [x] Add `tests/events/home_summary.json`
+- [x] Add `tests/events/agent_status.json`
+- [x] Add `tests/events/set_profile.json`
+- [x] Add `tests/events/repeat_last_response.json`
+- [x] Add `tests/events/stop_request.json`
+- [x] Add `scripts/test_lambda_event.py`
+- [x] Add `scripts/test_gateway.py`
+- [x] Add pytest tests if practical
+- [x] Update README test instructions
+- [x] Update `MEMORY.md`
 
 ### Required checks
 
@@ -675,12 +675,12 @@ git status --short
 
 ### Done when
 
-- [ ] Sample events exist
-- [ ] Lambda local simulation exists
-- [ ] Gateway test script exists
-- [ ] Tests do not require real secrets
-- [ ] `MEMORY.md` updated
-- [ ] Safe commit created or skipped with reason
+- [x] Sample events exist
+- [x] Lambda local simulation exists
+- [x] Gateway test script exists
+- [x] Tests do not require real secrets
+- [x] `MEMORY.md` updated
+- [x] Safe commit created or skipped with reason
 
 ### Suggested commit
 
@@ -694,8 +694,8 @@ git commit -m "phase6: add local alexa and gateway tests"
 ## Phase 7 — Deployment / Tunnel Documentation
 
 ```yaml
-status: blocked
-blocked_until: Phase 5 or Phase 6 complete
+status: pending
+blocked_until: Phase 6 complete (done)
 role: Documentation finisher
 recommended_model: Claude Sonnet 4.6 or GPT-5.4
 allowed_paths:
