@@ -26,10 +26,10 @@ This file answers:
 ## Current Phase
 
 ```yaml
-current_phase: Phase 9 — README Product Documentation (prompt 09)
+current_phase: Phase 8 — Certification / Privacy Review (prompt 11)
 current_status: complete
-last_completed_phase: Phase 9 / prompt 09
-next_allowed_phase: Phase 8 — Certification / Privacy Review (prompt 11)
+last_completed_phase: Phase 8 / prompt 11
+next_allowed_phase: Phase 13 — Cross-Agent Code Reviewer (prompt 13)
 device_control_allowed: true  # implemented; requires ENABLE_HOME_CONTROL=true at runtime; default=false
 ```
 
@@ -240,7 +240,7 @@ deferred
 | 5 | complete | GPT-5.4 | Builder | Yes |
 | 6 | complete | GPT-5.4 | Builder | Yes |
 | 7 | complete | Sonnet 4.6 or GPT-5.4 | Documentation finisher | Yes |
-| 8 | pending | GPT-5.5 | Reviewer | Yes, if docs/memory updated |
+| 8 | complete | GPT-5.5 | Reviewer | Yes, if docs/memory updated |
 | 9 | deferred | GPT-5.5 + Opus 4.7 review | Safety reviewer | Yes, only after review |
 
 ---
@@ -750,7 +750,7 @@ git commit -m "docs: add gateway deployment and tunnel guide"
 ## Phase 8 — Certification / Privacy Review
 
 ```yaml
-status: pending
+status: complete
 blocked_until: Phase 6 and Phase 7 complete (both done)
 role: Reviewer
 recommended_model: GPT-5.5

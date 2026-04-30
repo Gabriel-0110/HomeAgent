@@ -113,10 +113,10 @@ Notes:
 Update this after every completed phase.
 
 ```yaml
-current_phase: Prompt 09
+current_phase: Phase 8
 status: complete
-last_completed_phase: Prompt 09 — README Product Documentation
-next_recommended_phase: Prompt 11 — Certification / privacy review
+last_completed_phase: Phase 8 — Certification / Privacy Review (prompt 11)
+next_recommended_phase: Phase 13 — Cross-Agent Code Reviewer (prompt 13)
 ```
 
 Phase checklist:
@@ -130,7 +130,7 @@ Phase checklist:
 [x] Phase 5 — Ollama integration
 [x] Phase 6 — Local testing / simulation
 [x] Phase 7 — Deployment / tunnel docs
-[ ] Phase 8 — Certification / privacy review
+[x] Phase 8 — Certification / privacy review (docs/certification-review.md)
 [x] Phase 9 — Device control (prompt 07, ENABLE_HOME_CONTROL=false default, allowlist-gated)
 ```
 
@@ -2353,6 +2353,52 @@ Review the full project for Alexa certification readiness, privacy, and security
 
 ---
 
+## Handoff — Prompt 08 — Deployment / Tunnel Strategy
+
+### Completed
+- Reviewed existing `docs/deployment.md` (284 lines, previously created by another agent)
+- Added missing **"Run the Gateway Locally"** section (install, venv, uvicorn start, .env setup, local health check)
+- Rewrote the entire file to fix all markdownlint violations:
+  - MD029: changed `2. 3. 4.` list items to `1. 1. 1.` (1/1/1 style)
+  - MD034: converted bare URLs to `[text](url)` markdown links
+  - MD024: renamed duplicate `### Setup` headings to descriptive names (Cloudflare setup steps, Tailscale setup steps, ngrok setup steps)
+  - MD040: added language tags to all fenced code blocks (`text`, `env`, `bash`, `yaml`)
+  - MD024: renamed duplicate `### Limitations` headings
+  - MD060: fixed table separator `|---|---|` → `| --- | --- |`
+  - MD012: removed double blank lines
+- Zero lint errors on final check
+
+### Files changed
+- `docs/deployment.md` — rewrote with local run section + all lint fixes
+
+### Tests/checks run
+- `get_errors` on `docs/deployment.md` — no errors after edits
+
+### Test/check results
+- `docs/deployment.md`: 0 lint errors
+
+### Issues found
+- The deployment.md pre-existed but lacked the local gateway run command section
+- Multiple markdownlint violations throughout pre-existing content
+
+### Issues fixed
+- Both gaps fixed in this pass
+
+### Issues still open
+- Actual tunnel not set up — this is documentation only; user must configure tunnel manually
+- Lambda env vars not yet set — user must do this in Alexa Developer Console
+- Prompts 09 (README), 10 (tests), 11 (certification/privacy), 13 (cross-agent reviewer) still pending
+
+### Recommended next step
+Run prompt 09 — README product documentation.
+
+### Warnings for next agent
+- `docs/deployment.md` uses `1. 1. 1.` list numbering style (MD029) — do not change to `1. 2. 3.`
+- Gateway port is `8787` throughout all docs — keep consistent
+- Do NOT change `ENABLE_HOME_CONTROL=false` default in `.env.example`
+
+---
+
 ## 2026-04-30 — Codex — Prompt 09: README Product Documentation
 
 ### Task requested
@@ -2460,4 +2506,92 @@ Allowed paths:
 - dev/MEMORY.md
 - dev/TASKS.md
 - certification notes/report files
+```
+
+---
+
+### 2026-04-30 — Claude Opus 4.6 — Phase 8: Certification / Privacy Review
+
+#### Task requested
+
+Review the full project for Alexa certification readiness, privacy, and security. Produce a report with required/recommended/nice-to-have fixes.
+
+#### Work completed
+
+- Audited all 9 areas: invocation name, interaction model, manifest, Lambda error handling, voice output safety, security, privacy, testing, logging
+- Created `docs/certification-review.md` with detailed pass/fail verdicts per area
+- Identified 5 required fixes (RF-01 through RF-05), 2 recommended fixes (RC-01, RC-02), and 4 nice-to-haves
+- No code changes made (reviewer role)
+
+#### Key findings
+
+- **Invocation name**: PASS — all rules satisfied
+- **Interaction model**: PASS with one build risk (bare `{userMessage}` sample)
+- **Manifest (skill.json)**: FAIL — 4 placeholder fields from template never updated (description, summary, examplePhrases, testingInstructions). This is the **only certification blocker**.
+- **Lambda**: PASS — all handlers present, graceful error handling, valid Alexa JSON
+- **Voice output**: PASS — sanitizer strips markdown/code/URLs, truncates, friendly errors
+- **Security**: PASS — token auth, redaction in logs, HA token never logged, device control gated
+- **Privacy**: PASS for personal use — local model only, no user speech persistence
+- **Logging**: PASS — no PII, no tokens in logs
+
+#### Files changed
+
+- `docs/certification-review.md` — new (full report)
+- `dev/MEMORY.md` — phase status, handoff
+- `dev/TASKS.md` — Phase 8 complete
+
+#### Issues still open
+
+- RF-02 through RF-05: skill.json manifest placeholders (blocks public certification)
+- RF-01: bare `{userMessage}` sample may be rejected by Alexa build
+- RC-01: startup warning when gateway token is empty
+- RC-02: privacy policy document for public certification
+
+---
+
+## Handoff
+
+### Completed
+
+- Phase 8 — Certification / Privacy Review
+
+### Files changed
+
+- `docs/certification-review.md` — new
+- `dev/MEMORY.md` — updated
+- `dev/TASKS.md` — updated
+
+### Tests/checks run
+
+- Full code audit of Lambda, gateway, interaction model, manifest
+- Logging audit for token/secret leaks
+- `.gitignore` verification
+
+### Test/check results
+
+- No secrets in committed files
+- No tokens in log statements
+- All handlers present and graceful
+
+### Issues found
+
+- 5 required fixes, 2 recommended, 4 nice-to-have (see report)
+
+### Issues fixed
+
+- None (reviewer role — no code changes)
+
+### Issues still open
+
+- RF-01 through RF-05 (manifest is the main blocker)
+- RC-01, RC-02
+
+### Commit status
+
+- Ready to commit: `docs/certification-review.md`, `dev/MEMORY.md`, `dev/TASKS.md`
+
+### Next recommended prompt
+
+```text
+Fix the skill.json manifest: update description, summary, examplePhrases, and testingInstructions per RF-02 through RF-05 in docs/certification-review.md.
 ```
