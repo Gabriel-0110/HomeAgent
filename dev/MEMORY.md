@@ -2006,3 +2006,131 @@ Allowed paths:
 
 Document how Alexa-hosted Lambda reaches the local gateway. Cover Cloudflare Tunnel, Tailscale Funnel, ngrok. Include HTTPS requirement, bearer token requirement, troubleshooting, and test curl commands.
 ```
+
+
+---
+
+## 2026-04-30 — Codex — Phase 6 Addendum: Alexa Fixtures and README
+
+### Task requested
+
+Proceed with prompt 11 or any pending previous task. Prompt 11 is blocked until deployment documentation is complete, so the remaining Phase 6 local simulation pieces were finalized first.
+
+### Work completed
+
+- Added Alexa event fixtures for launch, talk, home summary, agent status, set profile, repeat last response, and stop request.
+- Added `scripts/test_lambda_event.py` for local Lambda fixture execution.
+- Added root `README.md` with local testing commands for syntax checks, fixture validation, Lambda simulation, gateway checks, Home Assistant helper checks, and pytest.
+
+### Files changed
+
+- `README.md` — local testing instructions.
+- `scripts/test_lambda_event.py` — local Lambda event runner.
+- `tests/events/*.json` — Alexa request fixtures.
+- `dev/MEMORY.md` — Phase 6 addendum handoff.
+
+### Findings
+
+- Local Lambda invocation requires `ask-sdk-core`; without it, the script exits cleanly with install guidance.
+- `pytest` is not installed in the system Python used by this session.
+- Prompt 11 certification/privacy cleanup remains blocked until Phase 7 deployment/tunnel documentation is complete.
+
+### Issues fixed
+
+- Added the missing Alexa fixture files and Lambda local runner for Phase 6.
+- Added root README local testing commands.
+
+### Issues still open
+
+- Install Lambda dependencies before local Lambda execution: `python3 -m pip install -r lambda/requirements.txt`.
+- Install pytest before running pytest checks: `python3 -m pip install pytest`.
+
+### Tests/checks run
+
+```bash
+python3 -m compileall lambda gateway scripts
+for f in tests/events/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
+python3 scripts/test_lambda_event.py tests/events/launch_request.json || true
+python3 -m pytest || true
+git diff --check
+```
+
+### Test/check results
+
+```text
+compileall: passed
+event fixture JSON validation: passed
+lambda runner: cleanly reported missing ask-sdk-core dependency
+pytest: unavailable in system Python
+diff check: clean
+```
+
+### Next recommended step
+
+Proceed to Phase 7 — Deployment / Tunnel Documentation, then prompt 11 certification/privacy cleanup.
+
+### Notes for next agent
+
+- Do not mix the unrelated dirty device-control/Lambda/control-file work into docs or certification commits.
+
+## Handoff
+
+### Completed
+
+- Phase 6 addendum — Alexa fixtures, Lambda local runner, README test instructions
+
+### Files changed
+
+- `README.md`
+- `scripts/test_lambda_event.py`
+- `tests/events/*.json`
+- `dev/MEMORY.md`
+
+### Tests/checks run
+
+- `python3 -m compileall lambda gateway scripts`
+- `python3 -m json.tool` for all `tests/events/*.json`
+- `python3 scripts/test_lambda_event.py tests/events/launch_request.json || true`
+- `python3 -m pytest || true`
+- `git diff --check`
+
+### Test/check results
+
+- Compile and JSON checks passed
+- Lambda runner gave expected missing `ask-sdk-core` install guidance
+- Pytest was not installed
+- Diff whitespace check passed
+
+### Issues found
+
+- Prompt 11 remains blocked until Phase 7 deployment/tunnel documentation is complete.
+
+### Issues fixed
+
+- Added missing local Lambda simulation fixtures and README commands.
+
+### Issues still open
+
+- Install dependencies to run full local Lambda and pytest suites.
+- Existing unrelated dirty files remain in the worktree.
+
+### Commit status
+
+- Ready to commit: Phase 6 addendum files only.
+
+### Next recommended prompt
+
+```text
+Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
+
+Work only on: Phase 7 — Deployment / Tunnel Documentation.
+
+Role: Documentation finisher.
+
+Allowed paths:
+- docs/
+- README.md
+- .env.example
+- dev/MEMORY.md
+- dev/TASKS.md
+```

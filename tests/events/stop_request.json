@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "session": {
+    "new": false,
+    "sessionId": "amzn1.echo-api.session.test-stop",
+    "application": { "applicationId": "amzn1.ask.skill.test" },
+    "user": { "userId": "amzn1.ask.account.test-user" },
+    "attributes": {}
+  },
+  "context": {
+    "System": {
+      "application": { "applicationId": "amzn1.ask.skill.test" },
+      "user": { "userId": "amzn1.ask.account.test-user" },
+      "device": {
+        "deviceId": "amzn1.ask.device.test",
+        "supportedInterfaces": {}
+      }
+    }
+  },
+  "request": {
+    "type": "IntentRequest",
+    "requestId": "amzn1.echo-api.request.test-stop",
+    "timestamp": "2026-04-30T12:00:06Z",
+    "locale": "en-US",
+    "intent": {
+      "name": "AMAZON.StopIntent",
+      "confirmationStatus": "NONE",
+      "slots": {}
+    }
+  }
+}

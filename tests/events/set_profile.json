@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "session": {
+    "new": false,
+    "sessionId": "amzn1.echo-api.session.test-profile",
+    "application": { "applicationId": "amzn1.ask.skill.test" },
+    "user": { "userId": "amzn1.ask.account.test-user" },
+    "attributes": {}
+  },
+  "context": {
+    "System": {
+      "application": { "applicationId": "amzn1.ask.skill.test" },
+      "user": { "userId": "amzn1.ask.account.test-user" },
+      "device": {
+        "deviceId": "amzn1.ask.device.test",
+        "supportedInterfaces": {}
+      }
+    }
+  },
+  "request": {
+    "type": "IntentRequest",
+    "requestId": "amzn1.echo-api.request.test-profile",
+    "timestamp": "2026-04-30T12:00:04Z",
+    "locale": "en-US",
+    "intent": {
+      "name": "SetModelProfileIntent",
+      "confirmationStatus": "NONE",
+      "slots": {
+        "profileName": {
+          "name": "profileName",
+          "value": "fast",
+          "confirmationStatus": "NONE"
+        }
+      }
+    }
+  }
+}

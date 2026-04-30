@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "session": {
+    "new": false,
+    "sessionId": "amzn1.echo-api.session.test-repeat",
+    "application": { "applicationId": "amzn1.ask.skill.test" },
+    "user": { "userId": "amzn1.ask.account.test-user" },
+    "attributes": {
+      "last_response": "Two lights are on in the living room."
+    }
+  },
+  "context": {
+    "System": {
+      "application": { "applicationId": "amzn1.ask.skill.test" },
+      "user": { "userId": "amzn1.ask.account.test-user" },
+      "device": {
+        "deviceId": "amzn1.ask.device.test",
+        "supportedInterfaces": {}
+      }
+    }
+  },
+  "request": {
+    "type": "IntentRequest",
+    "requestId": "amzn1.echo-api.request.test-repeat",
+    "timestamp": "2026-04-30T12:00:05Z",
+    "locale": "en-US",
+    "intent": {
+      "name": "RepeatLastResponseIntent",
+      "confirmationStatus": "NONE",
+      "slots": {}
+    }
+  }
+}
