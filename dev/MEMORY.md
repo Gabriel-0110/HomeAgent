@@ -113,10 +113,10 @@ Notes:
 Update this after every completed phase.
 
 ```yaml
-current_phase: Phase 8
-status: complete
-last_completed_phase: Phase 8 — Certification / Privacy Review (prompt 11)
-next_recommended_phase: Phase 13 — Cross-Agent Code Reviewer (prompt 13)
+current_phase: Phase 9 — Device Control (awaiting safety review)
+status: implemented_uncommitted_pending_review
+last_completed_phase: Phase 8 — Certification / Privacy Review (committed e193ef1)
+next_recommended_phase: Phase 9 safety review (prompt 15)
 ```
 
 Phase checklist:
@@ -124,15 +124,17 @@ Phase checklist:
 ```text
 [x] Phase 0 — Project inspection / plan only
 [x] Phase 1 — Alexa interaction model
-[x] Phase 2 — Alexa-hosted Python Lambda
-[x] Phase 3 — Home Agent Gateway
+[~] Phase 2 — Alexa-hosted Python Lambda (implemented in working tree, NOT YET COMMITTED — see KI-008)
+[~] Phase 3 — Home Agent Gateway (committed at 95409c1, Phase 9 additions uncommitted — see KI-008)
 [x] Phase 4 — Home Assistant read-only integration
 [x] Phase 5 — Ollama integration
 [x] Phase 6 — Local testing / simulation
 [x] Phase 7 — Deployment / tunnel docs
 [x] Phase 8 — Certification / privacy review (docs/certification-review.md)
-[x] Phase 9 — Device control (prompt 07, ENABLE_HOME_CONTROL=false default, allowlist-gated)
+[ ] Phase 9 — Device control: implementation drafted, NOT YET COMMITTED — awaiting safety review (prompt 15)
 ```
+
+Note: `[~]` = implementation complete in working tree but not in any git commit.
 
 ---
 
@@ -611,6 +613,8 @@ Agents must keep this list current.
 | KI-005 | high | Architecture | Alexa-hosted Lambda cannot reach localhost; gateway needs HTTPS tunnel | open | Phase 7 | Biggest MVP risk: latency through tunnel + Ollama |
 | KI-006 | medium | Lambda | 8-second timeout on Alexa-hosted Lambda; round-trip must fit within ~6s | open | Phase 2 Builder | Use small/fast Ollama model |
 | KI-007 | info | Skill | `AMAZON.SearchQuery` slot has limitations: one per intent, needs carrier phrases | open | Phase 1 Builder | Mitigate with diverse samples + FallbackIntent forwarding |
+| KI-008 | high | Git/State | `lambda/lambda_function.py` full rewrite (Phase 2) and all Phase 9 gateway additions are in the working tree but NEVER COMMITTED; MEMORY/TASKS previously claimed them as committed — this is false | open | Prompt 14 reconciliation | Reconciled by Prompt 14; must be committed in scoped commits before Phase 9 safety review |
+| KI-009 | medium | Bootstrap | `dev/SKILLS.md` was deleted and content moved to `dev/skills/SKILLS.md`; five bootstrap files reference the original path | fixed | Prompt 14 reconciliation | Restored via `git restore dev/SKILLS.md`; `dev/skills/` removed |
 
 Severity values:
 
@@ -2595,3 +2599,56 @@ Review the full project for Alexa certification readiness, privacy, and security
 ```text
 Fix the skill.json manifest: update description, summary, examplePhrases, and testingInstructions per RF-02 through RF-05 in docs/certification-review.md.
 ```
+
+---
+
+## Handoff — Prompt 14: Reconciliation Pass (2026-04-30)
+
+### Completed
+- Read dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, dev/skills/SKILLS.md, and the cross-agent review report
+- Confirmed git state: lambda/lambda_function.py full rewrite and all Phase 9 gateway additions are in the working tree but have never been committed
+- Restored dev/SKILLS.md via `git restore dev/SKILLS.md`; removed dev/skills/ directory (Option A chosen)
+- Updated dev/MEMORY.md: corrected phase checklist ([~] for Phase 2/3, [ ] for Phase 9), updated current_phase/status/next_recommended_phase, added KI-008 and KI-009
+- Updated dev/TASKS.md: changed current_phase to "Phase 9 — awaiting safety review", changed current_status to implemented_uncommitted_pending_review, resolved device_control_allowed contradiction, changed Phase 9 table status to ready_for_review
+
+### Files changed
+- dev/MEMORY.md (phase checklist, Current Development Phase block, Known Issues table: KI-008, KI-009)
+- dev/TASKS.md (Current Phase block, Phase Overview table row 9, Phase 9 yaml status block)
+- dev/SKILLS.md (restored from git; no content change)
+- dev/prompts/00_INDEX.md (added prompts 13–15)
+- dev/prompts/14_reconciliation_pass.md (new)
+- dev/prompts/15_phase9_safety_review.md (new)
+- dev/report/cross_agent_review_phase8_phase9.md (new — the Phase 13 review report)
+
+### Tests/checks run
+- git status --short
+- git diff --check
+- ls dev/SKILLS.md (confirmed present)
+- ls dev/skills/ (confirmed removed)
+
+### Test/check results
+- git diff --check: PASS (no whitespace errors)
+- dev/SKILLS.md: restored correctly
+- dev/skills/: removed
+- All blocked files (lambda/, gateway/, skill-package/, docs/, tests/) left unmodified in working tree
+
+### Issues found
+- KI-008: Lambda Phase 2 rewrite and all Phase 9 additions are in working tree but never committed — addressed by correcting MEMORY/TASKS records
+- KI-009: dev/SKILLS.md was deleted; five bootstrap files still pointed to original path — fixed by restoring the file
+
+### Issues fixed
+- dev/SKILLS.md bootstrap path break (KI-009): restored
+- MEMORY.md/TASKS.md contradiction on Phase 9 status: resolved
+
+### Issues still open
+- lambda/lambda_function.py full Phase 2 rewrite still uncommitted (KI-008)
+- Phase 9 gateway additions still uncommitted, awaiting safety review (prompt 15)
+- No unit tests for parse_control_intent, call_service, _handle_control
+
+### Recommended next step
+Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 before committing any Phase 9 code.
+
+### Warnings for next agent
+- Do NOT commit lambda/ or gateway/ Phase 9 code until prompt 15 safety review passes
+- dev/report/cross_agent_review_phase8_phase9.md is untracked — include it in the reconciliation commit
+- The allowlist (gateway/config/home_control_allowlist.json) ships with placeholder entities; safety review must address this

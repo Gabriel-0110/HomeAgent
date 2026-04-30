@@ -26,11 +26,11 @@ This file answers:
 ## Current Phase
 
 ```yaml
-current_phase: Phase 8 — Certification / Privacy Review (prompt 11)
-current_status: complete
-last_completed_phase: Phase 8 / prompt 11
-next_allowed_phase: Phase 13 — Cross-Agent Code Reviewer (prompt 13)
-device_control_allowed: true  # implemented; requires ENABLE_HOME_CONTROL=true at runtime; default=false
+current_phase: Phase 9 — Device Control (awaiting safety review)
+current_status: implemented_uncommitted_pending_review
+last_completed_phase: Phase 8 — Certification / Privacy Review (committed e193ef1)
+next_allowed_phase: Phase 9 safety review (prompt 15)
+device_control_allowed: implemented_disabled_by_default_pending_review  # ENABLE_HOME_CONTROL=false; code in working tree NOT YET COMMITTED; safety review required before commit
 ```
 
 ---
@@ -241,7 +241,7 @@ deferred
 | 6 | complete | GPT-5.4 | Builder | Yes |
 | 7 | complete | Sonnet 4.6 or GPT-5.4 | Documentation finisher | Yes |
 | 8 | complete | GPT-5.5 | Reviewer | Yes, if docs/memory updated |
-| 9 | deferred | GPT-5.5 + Opus 4.7 review | Safety reviewer | Yes, only after review |
+| 9 | ready_for_review | GPT-5.5 + Opus 4.7 review | Safety reviewer | Yes, only after review |
 
 ---
 
@@ -808,10 +808,11 @@ git commit -m "review: add certification and privacy readiness report"
 ## Phase 9 — Device Control, Later / Phase 2 Feature
 
 ```yaml
-status: deferred
+status: ready_for_review
 role: Safety reviewer + Builder
 recommended_model: GPT-5.5
 required_review_model: Claude Opus 4.7
+notes: Implementation drafted in working tree (NOT YET COMMITTED). Run prompt 15 for safety review before committing.
 allowed_paths:
   - gateway/
   - gateway/config/
