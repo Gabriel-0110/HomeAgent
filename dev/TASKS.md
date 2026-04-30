@@ -26,10 +26,10 @@ This file answers:
 ## Current Phase
 
 ```yaml
-current_phase: Phase 12 — Final Integration Pass (prompt 12)
+current_phase: Phase 9 — README Product Documentation (prompt 09)
 current_status: complete
-last_completed_phase: Phase 12 / prompt 12
-next_allowed_phase: Phase 13 — Cross-Agent Code Reviewer (prompt 13)
+last_completed_phase: Phase 9 / prompt 09
+next_allowed_phase: Phase 8 — Certification / Privacy Review (prompt 11)
 device_control_allowed: true  # implemented; requires ENABLE_HOME_CONTROL=true at runtime; default=false
 ```
 

@@ -113,10 +113,10 @@ Notes:
 Update this after every completed phase.
 
 ```yaml
-current_phase: Phase 7
+current_phase: Prompt 09
 status: complete
-last_completed_phase: Phase 7 — Deployment / Tunnel Documentation (prompt 08)
-next_recommended_phase: Phase 8 — Certification / privacy review (prompt 11)
+last_completed_phase: Prompt 09 — README Product Documentation
+next_recommended_phase: Prompt 11 — Certification / privacy review
 ```
 
 Phase checklist:
@@ -2349,4 +2349,115 @@ Allowed paths:
 - dev/TASKS.md
 
 Review the full project for Alexa certification readiness, privacy, and security. Do not implement new features. Report pass/fail and required fixes.
+```
+
+---
+
+## 2026-04-30 — Codex — Prompt 09: README Product Documentation
+
+### Task requested
+
+Check the docs for updates and start the next lowest-numbered pending prompt. Deployment docs were already complete, so prompt 09 README product documentation was next.
+
+### Work completed
+
+- Replaced the short test-focused root README with a comprehensive product README.
+- Documented the project purpose, MVP feature set, architecture, future platform vision, requirements, Alexa setup, interaction model, gateway setup, Ollama setup, Home Assistant setup, security model, deployment path, local testing, troubleshooting, and roadmap.
+- Kept all credentials as placeholders only.
+
+### Files changed
+
+- `README.md` — expanded into product/setup documentation.
+- `dev/MEMORY.md` — prompt 09 handoff.
+- `dev/TASKS.md` — current/next prompt state updated.
+
+### Findings
+
+- `docs/deployment.md` already contains the tunnel/deployment guide and remains the canonical deployment reference.
+- Prompt 11 certification/privacy review is now the next review step after README docs.
+
+### Issues fixed
+
+- Root README no longer only covers local testing; it now explains the product, architecture, setup, security model, and roadmap.
+
+### Issues still open
+
+- Certification/privacy review still needs to be performed.
+- Existing unrelated dirty files remain in the worktree and were not included in this documentation pass.
+
+### Tests/checks run
+
+```bash
+git diff --check
+git status --short --untracked-files=all
+```
+
+### Test/check results
+
+```text
+diff check: clean
+status: unrelated dirty files remain outside prompt 09 scope
+```
+
+### Next recommended step
+
+Proceed to prompt 11 — Certification / Privacy Cleanup.
+
+### Notes for next agent
+
+- Prompt 11 is a review task. Avoid new features unless a fix is clearly safe and necessary.
+
+## Handoff
+
+### Completed
+
+- Prompt 09 — README Product Documentation
+
+### Files changed
+
+- `README.md`
+- `dev/MEMORY.md`
+- `dev/TASKS.md`
+
+### Tests/checks run
+
+- `git diff --check`
+- `git status --short --untracked-files=all`
+
+### Test/check results
+
+- Diff whitespace check passed
+- Existing unrelated dirty files remain
+
+### Issues found
+
+- None new for prompt 09
+
+### Issues fixed
+
+- Added comprehensive product README
+
+### Issues still open
+
+- Prompt 11 certification/privacy review remains pending
+
+### Commit status
+
+- Ready to commit: prompt 09 files only
+
+### Next recommended prompt
+
+```text
+Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
+
+Work only on: Prompt 11 — Certification / Privacy Cleanup.
+
+Role: Reviewer.
+
+Allowed paths:
+- docs/
+- README.md
+- dev/MEMORY.md
+- dev/TASKS.md
+- certification notes/report files
 ```
