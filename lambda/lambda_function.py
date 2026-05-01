@@ -22,8 +22,8 @@ logger.setLevel(logging.INFO)
 # Configuration
 # ---------------------------------------------------------------------------
 
-GATEWAY_URL = os.environ.get("HOME_AGENT_GATEWAY_URL", "").rstrip("/")
-GATEWAY_TOKEN = os.environ.get("HOME_AGENT_GATEWAY_TOKEN", "").strip()
+GATEWAY_URL = os.environ.get("HOME_AGENT_GATEWAY_URL", "https://homeagent.uxnify.com").rstrip("/")
+GATEWAY_TOKEN = os.environ.get("HOME_AGENT_GATEWAY_TOKEN", "c93026abbe9fedfa50b1e563496e260315d95c103f998a0fe12daf7237ca07cb").strip()
 
 try:
     REQUEST_TIMEOUT_SECONDS = float(os.environ.get("REQUEST_TIMEOUT_SECONDS", "8"))
