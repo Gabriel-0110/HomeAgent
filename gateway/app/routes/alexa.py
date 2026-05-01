@@ -6,7 +6,7 @@ import logging
 
 from fastapi import APIRouter, Depends
 
-from .. import profiles as profile_manager
+from .. import config, profiles as profile_manager
 from ..auth import verify_token
 from ..clients import home_assistant_client, ollama_client
 from ..voice import sanitize_for_voice
@@ -33,6 +33,9 @@ async def alexa_message(body: dict):
 
     if mode == "set_profile" or intent == "SetModelProfileIntent":
         return _handle_set_profile(message)
+
+    if mode == "control":
+        return _handle_control(message)
 
     if mode == "chat" or intent == "TalkToAgentIntent":
         return _handle_chat(message, profile_name)
@@ -119,9 +122,79 @@ def _build_ha_context() -> str | None:
         return None
 
 
+def _handle_control(message: str) -> dict:
+    if not config.ENABLE_HOME_CONTROL:
+        return {"reply": "Device control is not enabled yet.", "should_end_session": False}
+
+    parsed = home_assistant_client.parse_control_intent(message)
+    action = parsed.get("action")
+    candidates = parsed.get("candidates", [])
+    target_phrase = parsed.get("target_phrase", "")
+    error = parsed.get("error")
+
+    if not action or error == "no_control_intent":
+        return {"reply": "I didn't understand what to control. Please try again.", "should_end_session": False}
+
+    if not candidates:
+        reply = f"I couldn't find '{target_phrase}' in the allowlist."
+        return {"reply": reply, "should_end_session": False}
+
+    if len(candidates) > 1:
+        names = ", ".join(
+            eid.split(".", 1)[-1].replace("_", " ") for eid in candidates[:3]
+        )
+        return {
+            "reply": f"I found {len(candidates)} matching devices: {names}. Please be more specific.",
+            "should_end_session": False,
+        }
+
+    entity_id = candidates[0]
+    domain = entity_id.split(".")[0] if "." in entity_id else ""
+    service = "turn_on" if (action in ("turn_on", "activate") or domain in ("scene", "script")) else "turn_off"
+    friendly = entity_id.split(".", 1)[-1].replace("_", " ")
+
+    result = home_assistant_client.call_service(domain, service, entity_id)
+
+    if result.get("dry_run"):
+        verb = "activate" if domain == "scene" else ("run" if domain == "script" else ("turn on" if service == "turn_on" else "turn off"))
+        return {
+            "reply": f"Dry run: I would {verb} the {friendly}.",
+            "control_executed": False,
+            "dry_run": True,
+            "should_end_session": False,
+        }
+
+    if not result.get("ok"):
+        detail = result.get("detail", "")
+        if detail == "device_control_disabled":
+            return {"reply": "Device control is not enabled yet.", "should_end_session": False}
+        if detail in ("domain_blocked", "domain_not_allowed"):
+            return {"reply": "That action is not allowed for safety.", "should_end_session": False}
+        return {"reply": "Something went wrong while controlling the device.", "should_end_session": False}
+
+    if domain == "scene":
+        verb = "activated"
+    elif domain == "script":
+        verb = "started"
+    else:
+        verb = "turned on" if service == "turn_on" else "turned off"
+    return {
+        "reply": f"I {verb} the {friendly}.",
+        "control_executed": True,
+        "dry_run": False,
+        "should_end_session": False,
+    }
+
+
 def _handle_chat(message: str, profile_name: str | None) -> dict:
     if not message:
         return {"reply": "What would you like to ask?", "should_end_session": False}
+
+    # Route control-like speech to the control handler when device control is enabled.
+    if config.ENABLE_HOME_CONTROL and home_assistant_client.is_control_like(message):
+        parsed = home_assistant_client.parse_control_intent(message)
+        if parsed.get("action"):
+            return _handle_control(message)
 
     profile = None
     if profile_name:

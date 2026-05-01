@@ -1,7 +1,8 @@
-"""Home Assistant read-only client."""
+"""Home Assistant read-only client and device control (Phase 2)."""
 
 import json
 import logging
+import re
 import urllib.error
 import urllib.request
 from typing import Optional
@@ -246,3 +247,185 @@ def format_voice_summary(summary: dict) -> str:
         parts.append(f"{count} entit{'ies' if count != 1 else 'y'} unavailable.")
 
     return " ".join(parts) if parts else "The house looks normal."
+
+
+# ─── device control (Phase 2 / ENABLE_HOME_CONTROL=true required) ────────────
+
+# Domains that are never callable regardless of config or allowlist.
+_BLOCKED_DOMAINS: frozenset = frozenset({
+    "lock",
+    "alarm_control_panel",
+    "cover",
+    "camera",
+    "remote",
+    "input_button",
+})
+
+# Filler words stripped before target matching.
+_ARTICLES_RE = re.compile(r"\b(the|a|an|my|our|that|this)\b\s*", re.IGNORECASE)
+_MULTI_WS_RE2 = re.compile(r"\s+")
+
+# Ordered action patterns: off before on to avoid substring ambiguity.
+_OFF_PATTERNS = [
+    re.compile(r"^(?:please\s+)?turn\s+off\s+(?:the\s+)?(.+)$", re.IGNORECASE),
+    re.compile(r"^(?:please\s+)?turn\s+(?:the\s+)?(.+?)\s+off$", re.IGNORECASE),
+    re.compile(r"^(?:please\s+)?(?:disable|deactivate|stop|switch\s+off)\s+(?:the\s+)?(.+)$", re.IGNORECASE),
+]
+_ON_PATTERNS = [
+    re.compile(r"^(?:please\s+)?turn\s+on\s+(?:the\s+)?(.+)$", re.IGNORECASE),
+    re.compile(r"^(?:please\s+)?turn\s+(?:the\s+)?(.+?)\s+on$", re.IGNORECASE),
+    re.compile(r"^(?:please\s+)?(?:enable|switch\s+on)\s+(?:the\s+)?(.+)$", re.IGNORECASE),
+]
+_ACTIVATE_PATTERNS = [
+    re.compile(r"^(?:please\s+)?(?:activate|start|run|trigger|use|play|set)\s+(?:the\s+)?(.+)$", re.IGNORECASE),
+]
+
+
+def _normalize_phrase(text: str) -> str:
+    """Lowercase, strip article filler words, collapse whitespace."""
+    text = _ARTICLES_RE.sub(" ", text.lower())
+    return _MULTI_WS_RE2.sub(" ", text).strip()
+
+
+def _entity_canonical(entity_id: str) -> str:
+    """Derive a matchable name from an entity_id, e.g. light.office_floor_lamp → office floor lamp."""
+    _, _, name = entity_id.partition(".")
+    return name.replace("_", " ")
+
+
+def _match_target(target_phrase: str, entity_ids: list) -> list:
+    """Return entity IDs from *entity_ids* that best match *target_phrase*.
+
+    Priority: exact → contains → all-words-present (subset).
+    Returns a list — empty=no match, 1=unambiguous, 2+=ambiguous.
+    """
+    norm = _normalize_phrase(target_phrase)
+    exact: list = []
+    contains: list = []
+    subset: list = []
+    words = set(norm.split())
+
+    for eid in entity_ids:
+        canonical = _normalize_phrase(_entity_canonical(eid))
+        if canonical == norm:
+            exact.append(eid)
+        elif norm in canonical or canonical in norm:
+            contains.append(eid)
+        elif words and words.issubset(set(canonical.split())):
+            subset.append(eid)
+
+    return exact or contains or subset
+
+
+def is_control_like(message: str) -> bool:
+    """Quick pre-check: does the message look like a device control request?"""
+    lowered = message.lower()
+    triggers = (
+        "turn on ", "turn off ", "switch on ", "switch off ",
+        " on\n", " off\n",  # end-of-string variants handled by patterns
+        "enable ", "disable ", "activate ", "deactivate ",
+        "start the ", "stop the ", "run the ",
+    )
+    # Also catch "turn X off" / "turn X on" at end of message.
+    if re.search(r"\bturn\s+\S.*\s+(on|off)$", lowered):
+        return True
+    return any(t in lowered for t in triggers)
+
+
+def parse_control_intent(message: str) -> dict:
+    """Parse a natural-language control message deterministically.
+
+    Returns a dict:
+        action        : "turn_on" | "turn_off" | "activate" | None
+        target_phrase : str — extracted target text
+        candidates    : list[str] — matching allowlisted entity IDs
+        error         : "no_control_intent" | "no_match" | None
+    """
+    msg = message.strip()
+    action: Optional[str] = None
+    target_phrase = ""
+
+    for pat in _OFF_PATTERNS:
+        m = pat.match(msg)
+        if m:
+            action = "turn_off"
+            target_phrase = m.group(1)
+            break
+
+    if not action:
+        for pat in _ON_PATTERNS:
+            m = pat.match(msg)
+            if m:
+                action = "turn_on"
+                target_phrase = m.group(1)
+                break
+
+    if not action:
+        for pat in _ACTIVATE_PATTERNS:
+            m = pat.match(msg)
+            if m:
+                action = "activate"
+                target_phrase = m.group(1)
+                break
+
+    if not action or not target_phrase:
+        return {"action": None, "target_phrase": target_phrase, "candidates": [], "error": "no_control_intent"}
+
+    # Build the allowed entity ID pool from the allowlist, filtered by domain config.
+    allowlist = config.load_home_control_allowlist()
+    pool: list = []
+    for eid in allowlist.get("entities", []):
+        domain = eid.split(".")[0] if "." in eid else ""
+        if domain in config.HOME_CONTROL_ALLOWED_DOMAINS and domain not in _BLOCKED_DOMAINS:
+            pool.append(eid)
+    if "scene" in config.HOME_CONTROL_ALLOWED_DOMAINS:
+        pool.extend(allowlist.get("scenes", []))
+    if "script" in config.HOME_CONTROL_ALLOWED_DOMAINS:
+        pool.extend(allowlist.get("scripts", []))
+
+    candidates = _match_target(target_phrase, pool)
+    return {
+        "action": action,
+        "target_phrase": target_phrase,
+        "candidates": candidates,
+        "error": None if candidates else "no_match",
+    }
+
+
+def call_service(domain: str, service: str, entity_id: str) -> dict:
+    """Call a Home Assistant service endpoint.
+
+    Respects ENABLE_HOME_CONTROL and HOME_CONTROL_DRY_RUN.
+    Returns ``{"ok": bool, "detail": str, "dry_run": bool}``.
+    Does NOT log the token or entity details at warning level.
+    """
+    if not config.ENABLE_HOME_CONTROL:
+        return {"ok": False, "detail": "device_control_disabled", "dry_run": False}
+
+    if domain in _BLOCKED_DOMAINS:
+        return {"ok": False, "detail": "domain_blocked", "dry_run": False}
+
+    if domain not in config.HOME_CONTROL_ALLOWED_DOMAINS:
+        return {"ok": False, "detail": "domain_not_allowed", "dry_run": False}
+
+    if config.HOME_CONTROL_DRY_RUN:
+        logger.info("DRY RUN: would call service %s.%s on %s", domain, service, entity_id)
+        return {"ok": True, "detail": "dry_run", "dry_run": True}
+
+    url = f"{config.HOME_ASSISTANT_URL}/api/services/{domain}/{service}"
+    body = json.dumps({"entity_id": entity_id}).encode()
+    headers = {
+        "Authorization": f"Bearer {config.HOME_ASSISTANT_TOKEN}",
+        "Content-Type": "application/json",
+    }
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=config.REQUEST_TIMEOUT_SECONDS) as resp:
+            resp.read()
+        return {"ok": True, "detail": "called", "dry_run": False}
+    except urllib.error.HTTPError as exc:
+        logger.warning("HA call_service HTTP %s: %s.%s", exc.code, domain, service)
+        return {"ok": False, "detail": f"http_error_{exc.code}", "dry_run": False}
+    except Exception as exc:
+        logger.warning("HA call_service error: %s", type(exc).__name__)
+        return {"ok": False, "detail": "network_error", "dry_run": False}

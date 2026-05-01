@@ -2,3 +2,20 @@ ask-resources.json
 .ask
 .vscode
 lambda/node_modules
+HomeAgent.code-workspace
+
+# Never commit secrets
+.env
+*.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/

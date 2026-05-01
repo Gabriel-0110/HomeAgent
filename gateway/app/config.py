@@ -30,6 +30,17 @@ REQUEST_TIMEOUT_SECONDS = float(os.environ.get("REQUEST_TIMEOUT_SECONDS", "12"))
 
 ENABLE_HOME_CONTROL = os.environ.get("ENABLE_HOME_CONTROL", "false").lower() == "true"
 HOME_CONTROL_DRY_RUN = os.environ.get("HOME_CONTROL_DRY_RUN", "true").lower() == "true"
+HOME_CONTROL_ALLOWED_DOMAINS: frozenset = frozenset(
+    d.strip()
+    for d in os.environ.get("HOME_CONTROL_ALLOWED_DOMAINS", "light,switch,scene,script").split(",")
+    if d.strip()
+)
+HOME_CONTROL_ALLOWLIST_PATH = Path(
+    os.environ.get(
+        "HOME_CONTROL_ALLOWLIST",
+        str(_GATEWAY_DIR / "config" / "home_control_allowlist.json"),
+    )
+)
 
 MODEL_PROFILES_PATH = _GATEWAY_DIR / "config" / "model_profiles.json"
 
@@ -42,3 +53,26 @@ def load_model_profiles() -> dict:
     if not isinstance(data, dict):
         return {}
     return data
+
+
+def load_home_control_allowlist() -> dict:
+    """Load the device control allowlist.
+
+    Returns a dict with keys ``entities``, ``scenes``, ``scripts`` (all lists).
+    Returns empty lists if the file is missing or malformed.
+    """
+    empty: dict = {"entities": [], "scenes": [], "scripts": []}
+    if not HOME_CONTROL_ALLOWLIST_PATH.exists():
+        return empty
+    try:
+        with open(HOME_CONTROL_ALLOWLIST_PATH) as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            return empty
+        return {
+            "entities": data.get("entities", []),
+            "scenes": data.get("scenes", []),
+            "scripts": data.get("scripts", []),
+        }
+    except Exception:
+        return empty

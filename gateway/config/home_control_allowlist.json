@@ -1,0 +1,15 @@
+{
+  "_comment": "Home Agent device control allowlist. Only entities listed here can be controlled. Add your own entity IDs before enabling ENABLE_HOME_CONTROL=true.",
+  "entities": [
+    "light.office_floor_lamp",
+    "light.bedroom_vanity",
+    "switch.kasa_air_purifier"
+  ],
+  "scenes": [
+    "scene.night_mode",
+    "scene.movie_mode"
+  ],
+  "scripts": [
+    "script.home_agent_test"
+  ]
+}
