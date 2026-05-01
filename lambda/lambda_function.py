@@ -1,18 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Home Agent — Alexa-hosted Python Lambda backend.
-
-This Lambda forwards Alexa intents to the Home Agent Gateway and returns
-short, voice-safe replies. It uses only the Python standard library for
-HTTP so it stays compatible with the Alexa-hosted environment without
-requiring extra dependencies beyond ask-sdk-core.
-
-Environment variables (configured in the Alexa Developer Console):
-    HOME_AGENT_GATEWAY_URL       - base URL of the gateway (required for live calls)
-    HOME_AGENT_GATEWAY_TOKEN     - optional bearer token
-    REQUEST_TIMEOUT_SECONDS      - per-request timeout (default 8)
-    MAX_SPEECH_CHARS             - max chars in spoken reply (default 1200)
-"""
-
 import json
 import logging
 import os

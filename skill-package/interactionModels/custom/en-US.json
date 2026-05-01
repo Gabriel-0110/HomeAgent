@@ -12,7 +12,6 @@
             }
           ],
           "samples": [
-            "{userMessage}",
             "ask {userMessage}",
             "ask about {userMessage}",
             "tell me {userMessage}",
