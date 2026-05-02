@@ -2652,3 +2652,122 @@ Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 befor
 - Do NOT commit lambda/ or gateway/ Phase 9 code until prompt 15 safety review passes
 - dev/report/cross_agent_review_phase8_phase9.md is untracked — include it in the reconciliation commit
 - The allowlist (gateway/config/home_control_allowlist.json) ships with placeholder entities; safety review must address this
+
+---
+
+## Handoff
+
+### Completed
+- Added Amazon Bedrock as a first-class LLM provider alongside Ollama in the gateway
+- Created gateway/app/llm/ package with BedrockClient and LLM provider dispatcher
+- Provider selection: profile-level > MODEL_PROVIDER env var > default ollama
+- Fallback chain: primary provider → LLM_FALLBACK_PROVIDER → static safe reply
+- All Bedrock responses go through existing sanitize_for_voice()
+- Existing Ollama flow unchanged; alexa.py now routes through llm_provider.chat()
+
+### Files changed
+- gateway/requirements.txt — added boto3>=1.34,<2
+- gateway/app/config.py — added MODEL_PROVIDER, LLM_FALLBACK_PROVIDER, AWS_REGION, BEDROCK_MODEL_ID, BEDROCK_MAX_TOKENS, BEDROCK_TEMPERATURE, BEDROCK_REQUEST_TIMEOUT_SECONDS
+- gateway/app/llm/__init__.py — new (empty package init)
+- gateway/app/llm/bedrock_client.py — new BedrockClient class
+- gateway/app/llm/provider.py — new dispatcher with provider selection and fallback
+- gateway/app/routes/alexa.py — _handle_home_summary and _handle_chat now call llm_provider.chat() instead of ollama_client.chat() directly
+- gateway/config/model_profiles.json — added bedrock-haiku profile
+- gateway/scripts/test_bedrock.py — new local test script
+- gateway/docs/BEDROCK.md — new documentation
+- .env.example — added Bedrock env vars
+
+### Tests/checks run
+- python -m compileall gateway/app
+- gateway started via uvicorn, /api/alexa/message status and home_summary tested
+- gateway/scripts/test_bedrock.py run against real AWS account
+- Fallback message verified with invalid model ID
+
+### Test/check results
+- compileall: all files compiled cleanly, no errors
+- status route: 200 OK, reply correct (Ollama online, HA online, active profile default)
+- home_summary route: 200 OK, reply sanitized voice response returned from Ollama
+- test_bedrock.py: connected to AWS, model flagged as Legacy (manual AWS step required to reactivate)
+- fallback test: PASS — invalid model ID triggers static fallback reply correctly
+
+### Issues found
+- boto3 warns that Python 3.9 support ends April 2026; gateway venv is Python 3.9
+- Bedrock model us.anthropic.claude-3-5-haiku-20241022-v1:0 is flagged as Legacy due to 30 days inactivity
+
+### Issues fixed
+- N/A — this was a net-new addition
+
+### Issues still open
+- Phase 9 safety review still required before committing device control code
+- Python 3.9 deprecation in boto3 (gateway venv should be upgraded to 3.10+)
+- User must re-enable model access in the AWS Bedrock console (or switch to an active model ID)
+
+### Recommended next step
+1. In AWS Bedrock console: re-enable model access for us.anthropic.claude-3-5-haiku-20241022-v1:0, or update BEDROCK_MODEL_ID to a currently active model
+2. Run gateway/scripts/test_bedrock.py again to confirm Bedrock end-to-end
+3. Optionally: upgrade gateway venv to Python 3.10+ to suppress boto3 deprecation warning
+4. Run dev/prompts/15_phase9_safety_review.md before committing Phase 9 device control code
+
+### Warnings for next agent
+- Do NOT commit Phase 9 device control code until prompt 15 safety review passes
+- The Bedrock client does not persist across requests (lazy singleton) — this is intentional and safe
+- Do not hardcode AWS credentials anywhere in the repo
+
+---
+
+## Handoff
+
+### Completed
+- Implemented the Daemon voice persona profile (Phase: Voice Personalization — Daemon)
+- Added `daemon` model profile to gateway config with persona-specific system prompt
+- Added `DaemonIntent` to the Alexa interaction model with 12 sample utterances and `AMAZON.SearchQuery` slot named `query`
+- Added `_handle_daemon_chat()` to gateway `routes/alexa.py` with daemon mode routing (`mode == "daemon"`)
+- Added SSML utilities to Lambda: `_escape_ssml()`, `_choose_daemon_ssml()` (4 flavors: dramatic, playful, demonic, default), `_speak_ssml()`
+- Added `DaemonIntentHandler` class to Lambda, registered in skill builder
+- Mirrored all changes to `HomeAgent/` git subfolder
+
+### Files changed
+- `gateway/config/model_profiles.json` — added `daemon` profile (temperature 0.9, Daemon system prompt, persona/ssml_voice fields)
+- `gateway/app/routes/alexa.py` — added `_handle_daemon_chat()`, daemon mode routing
+- `lambda/lambda_function.py` — added SSML utilities, `_speak_ssml()`, `DaemonIntentHandler`, registered handler
+- `skill-package/interactionModels/custom/en-US.json` — added `DaemonIntent` with `query` slot
+- `HomeAgent/gateway/config/model_profiles.json` — same daemon profile added
+- `HomeAgent/gateway/app/routes/alexa.py` — same daemon routing + handler
+- `HomeAgent/lambda/lambda_function.py` — same SSML utilities + DaemonIntentHandler
+- `HomeAgent/skill-package/interactionModels/custom/en-US.json` — same DaemonIntent
+
+### Tests/checks run
+- `python3 -c "import ast; ast.parse(open('lambda/lambda_function.py').read())"` — syntax validation
+- `python3 -c "import ast; ast.parse(open('gateway/app/routes/alexa.py').read())"` — syntax validation
+- JSON structure validation for `model_profiles.json` and `en-US.json`
+
+### Test/check results
+- All syntax checks passed
+- `model_profiles.json` has 4 profiles: default, fast, bedrock-haiku, daemon
+- `DaemonIntent` has 12 utterance samples and `query` (AMAZON.SearchQuery) slot
+- All Daemon symbols confirmed present in Lambda
+
+### Issues found
+- None
+
+### Issues fixed
+- None
+
+### Issues still open
+- Phase 9 device control still pending safety review (pre-existing)
+- Daemon does not yet have a dedicated Alexa Skill card design (card_text uses raw LLM reply)
+- Future: Daemon should be able to confirm HA control actions with spicy commentary (requires Phase 2 control to be safely reviewed first)
+
+### Recommended next step
+1. Deploy updated Lambda + interaction model to Alexa Developer Console
+2. Build the interaction model in the console (DaemonIntent must be built before it works)
+3. Test: "Alexa, ask home agent daemon what's going on at home"
+4. Tune Daemon system prompt in `model_profiles.json` based on response quality
+5. Optionally: add more SSML flavor keywords to `_DAEMON_KEYWORDS_*` sets in Lambda
+6. Run Phase 9 safety review (prompt 15) before committing device control code
+
+### Warnings for next agent
+- `_speak_ssml()` passes raw SSML to Alexa — ensure LLM replies are always passed through `sanitize_for_voice()` before `_escape_ssml()` to prevent injection via LLM-generated XML
+- Do NOT enable device control through the Daemon path until Phase 9 safety review is complete
+- The `daemon` profile uses the same Ollama model as `default` (deckard-gemma4e4b) — personality is driven entirely by the system prompt
+- Daemon SSML uses `<voice name="Matthew">` — if the skill is tested in a locale where Matthew is unavailable, the voice tag will be ignored by Alexa (graceful degradation)

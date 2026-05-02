@@ -21,6 +21,17 @@ GATEWAY_TOKEN = os.environ.get("HOME_AGENT_GATEWAY_TOKEN", "").strip()
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_DEFAULT_MODEL = os.environ.get("OLLAMA_DEFAULT_MODEL", "deckard-gemma4e4b")
 
+# LLM provider selection
+MODEL_PROVIDER = os.environ.get("MODEL_PROVIDER", "ollama").strip().lower()
+LLM_FALLBACK_PROVIDER = os.environ.get("LLM_FALLBACK_PROVIDER", "").strip().lower()
+
+# Amazon Bedrock
+AWS_REGION = os.environ.get("AWS_REGION", "us-east-1").strip()
+BEDROCK_MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "us.anthropic.claude-3-5-haiku-20241022-v1:0").strip()
+BEDROCK_MAX_TOKENS = int(os.environ.get("BEDROCK_MAX_TOKENS", "350"))
+BEDROCK_TEMPERATURE = float(os.environ.get("BEDROCK_TEMPERATURE", "0.7"))
+BEDROCK_REQUEST_TIMEOUT_SECONDS = int(os.environ.get("BEDROCK_REQUEST_TIMEOUT_SECONDS", "18"))
+
 HOME_ASSISTANT_URL = os.environ.get("HOME_ASSISTANT_URL", "http://homeassistant.local:8123").rstrip("/")
 HOME_ASSISTANT_TOKEN = os.environ.get("HOME_ASSISTANT_TOKEN", "").strip()
 HOME_ASSISTANT_WEBHOOK_URL = os.environ.get("HOME_ASSISTANT_WEBHOOK_URL", "").strip()
