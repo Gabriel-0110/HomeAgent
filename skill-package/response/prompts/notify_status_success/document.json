@@ -1,0 +1,13 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Speech",
+      "contentType": "PlainText",
+      "content": "${payload.result.summary}",
+      "when": "${payload.result != null}"
+    }
+  }
+}

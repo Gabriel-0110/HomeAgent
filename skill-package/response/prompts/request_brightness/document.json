@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "What brightness level? Give me a number from 0 to 100."
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "What percentage brightness would you like for the ${payload.deviceName}?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "How bright? Tell me a percentage."
+        }
+      ]
+    }
+  }
+}

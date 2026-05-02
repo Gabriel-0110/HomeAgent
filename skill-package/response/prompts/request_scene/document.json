@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Which scene would you like? I have good night, good morning, away, home, movie, and relax."
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "What scene should I activate?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Which scene?"
+        }
+      ]
+    }
+  }
+}

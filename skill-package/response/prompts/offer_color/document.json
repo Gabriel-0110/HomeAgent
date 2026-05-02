@@ -1,0 +1,23 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Would you like to change the color too?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Want me to set a color for those lights?"
+        }
+      ]
+    }
+  }
+}

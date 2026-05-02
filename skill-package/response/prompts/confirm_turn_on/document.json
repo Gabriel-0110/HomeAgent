@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Turn on the ${payload.deviceName} lights?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Should I turn on the lights in the ${payload.deviceName}?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "You want the ${payload.deviceName} lights on, right?"
+        }
+      ]
+    }
+  }
+}

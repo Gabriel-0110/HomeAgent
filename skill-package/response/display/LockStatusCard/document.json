@@ -1,0 +1,32 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "theme": "dark",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Container",
+      "width": "100vw",
+      "height": "100vh",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "items": [
+        {
+          "type": "Text",
+          "text": "${payload.result.deviceName}",
+          "fontSize": "36dp",
+          "fontWeight": "bold",
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "Text",
+          "text": "${payload.result.state == 'locked' ? 'LOCKED' : 'UNLOCKED'}",
+          "fontSize": "64dp",
+          "fontWeight": "bold",
+          "color": "${payload.result.state == 'locked' ? '#4CAF50' : '#FF4444'}",
+          "paddingTop": "20dp"
+        }
+      ]
+    }
+  }
+}

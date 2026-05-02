@@ -1,0 +1,24 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Turn off all lights in the home",
+    "version": "1"
+  },
+  "paths": {
+    "/TurnOffAllLights": {
+      "summary": "Turns off every light in the smart home",
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

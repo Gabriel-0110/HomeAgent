@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "I can control your smart home devices. Try saying turn on the living room lights, set the thermostat to 72, or activate the good night scene."
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "You can ask me to turn lights on or off, adjust brightness and color, set temperatures, activate scenes, check device status, or lock your doors."
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Here's what I can do: control lights and switches, change brightness and colors, set the thermostat, activate scenes, and check your home status."
+        }
+      ]
+    }
+  }
+}

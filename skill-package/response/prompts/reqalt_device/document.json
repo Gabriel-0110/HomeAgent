@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "That device isn't responding. Want to try a different room?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "I couldn't reach that one. Would you like to try another?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "That's not available right now. Is there a different room you'd like?"
+        }
+      ]
+    }
+  }
+}

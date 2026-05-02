@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Would you also like to adjust the brightness?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Want me to change the brightness too?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Should I set the brightness level as well?"
+        }
+      ]
+    }
+  }
+}

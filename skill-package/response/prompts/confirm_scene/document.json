@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Activate the ${payload.sceneName} scene?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Should I set the house to ${payload.sceneName} mode?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "You want the ${payload.sceneName} scene, right?"
+        }
+      ]
+    }
+  }
+}

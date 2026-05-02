@@ -1,0 +1,46 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "theme": "dark",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Container",
+      "width": "100vw",
+      "height": "100vh",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "items": [
+        {
+          "type": "Text",
+          "text": "Thermostat",
+          "fontSize": "28dp",
+          "fontWeight": "bold",
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "Text",
+          "text": "${payload.result.currentTemp}°",
+          "fontSize": "96dp",
+          "fontWeight": "bold",
+          "color": "#FF6B35",
+          "paddingTop": "20dp"
+        },
+        {
+          "type": "Text",
+          "text": "Current Temperature",
+          "fontSize": "18dp",
+          "color": "#AAAAAA"
+        },
+        {
+          "type": "Text",
+          "text": "Target: ${payload.result.targetTemp}°",
+          "fontSize": "32dp",
+          "color": "#00BFFF",
+          "paddingTop": "20dp",
+          "when": "${payload.result.targetTemp != null}"
+        }
+      ]
+    }
+  }
+}

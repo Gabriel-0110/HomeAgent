@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "What color would you like?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Which color should I set the ${payload.deviceName} lights to?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "What color?"
+        }
+      ]
+    }
+  }
+}

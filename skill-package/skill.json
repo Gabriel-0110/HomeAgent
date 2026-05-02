@@ -2,8 +2,68 @@
   "manifest": {
     "apis": {
       "custom": {
-        "interfaces": [],
-        "locales": {}
+        "interfaces": [
+          {
+            "type": "ALEXA_PRESENTATION_APL",
+            "supportedViewports": [
+              {
+                "mode": "HUB",
+                "shape": "RECTANGLE",
+                "minWidth": 1024,
+                "maxWidth": 1280,
+                "minHeight": 600,
+                "maxHeight": 800
+              },
+              {
+                "mode": "HUB",
+                "shape": "RECTANGLE",
+                "minWidth": 960,
+                "maxWidth": 960,
+                "minHeight": 480,
+                "maxHeight": 480
+              },
+              {
+                "mode": "HUB",
+                "shape": "ROUND",
+                "minWidth": 480,
+                "maxWidth": 480,
+                "minHeight": 480,
+                "maxHeight": 480
+              },
+              {
+                "mode": "TV",
+                "shape": "RECTANGLE",
+                "minWidth": 960,
+                "maxWidth": 1920,
+                "minHeight": 540,
+                "maxHeight": 1080
+              }
+            ]
+          }
+        ],
+        "locales": {},
+        "tasks": [
+          {
+            "name": "TurnOffAllLights",
+            "version": "1"
+          },
+          {
+            "name": "SetGoodNightScene",
+            "version": "1"
+          },
+          {
+            "name": "SetGoodMorningScene",
+            "version": "1"
+          },
+          {
+            "name": "SetEcoTemperature",
+            "version": "1"
+          },
+          {
+            "name": "LockAllDoors",
+            "version": "1"
+          }
+        ]
       }
     },
     "manifestVersion": "1.0",
@@ -12,18 +72,27 @@
       "isAvailableWorldwide": true,
       "locales": {
         "en-US": {
-          "description": "Sample Full Description",
+          "description": "Home Agent is a smart home voice controller powered by local AI. Control your lights, thermostat, scenes, locks, and switches through natural conversation. Ask for a house summary, set the mood with scenes, adjust brightness and colors, and manage your devices hands-free. Home Agent connects to Home Assistant and local AI models for fast, private, natural voice control.",
           "examplePhrases": [
-            "Alexa open hello world",
-            "hello",
-            "help"
+            "Alexa, open home agent",
+            "Alexa, ask home agent to turn on the living room lights",
+            "Alexa, ask home agent for a house summary"
           ],
-          "keywords": [],
+          "keywords": [
+            "smart home",
+            "home assistant",
+            "voice control",
+            "lights",
+            "thermostat",
+            "scenes",
+            "home automation",
+            "AI assistant"
+          ],
           "name": "Home Agent",
-          "summary": "Sample Short Description"
+          "summary": "Voice-controlled smart home assistant powered by local AI. Control lights, thermostat, scenes, locks, and more."
         }
       },
-      "testingInstructions": "Sample Testing Instructions."
+      "testingInstructions": "1. Open the skill: 'Alexa, open home agent'. 2. Try device control: 'turn on the living room lights'. 3. Try home summary: 'give me a house summary'. 4. Try thermostat: 'set the temperature to 72'. 5. Try scenes: 'activate good night scene'. 6. Try agent status: 'agent status'. Requires a running Home Agent gateway connected to Home Assistant."
     }
   }
 }

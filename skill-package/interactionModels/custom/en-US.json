@@ -40,6 +40,275 @@
           ]
         },
         {
+          "name": "TurnOnDeviceIntent",
+          "slots": [
+            {
+              "name": "deviceName",
+              "type": "AMAZON.Room"
+            },
+            {
+              "name": "deviceType",
+              "type": "DeviceType"
+            }
+          ],
+          "samples": [
+            "turn on the {deviceName} lights",
+            "turn on lights in the {deviceName}",
+            "switch on the {deviceName}",
+            "lights on in the {deviceName}",
+            "please turn on the {deviceName} lights",
+            "can you turn on the lights in {deviceName}",
+            "turn on {deviceType} in the {deviceName}",
+            "power on the {deviceName} {deviceType}",
+            "activate the {deviceName} lights",
+            "turn on everything in {deviceName}",
+            "switch on all {deviceType} in the {deviceName}",
+            "enable the {deviceName} {deviceType}",
+            "I need the {deviceName} lights on",
+            "light up the {deviceName}",
+            "could you turn on the {deviceName} for me"
+          ]
+        },
+        {
+          "name": "TurnOffDeviceIntent",
+          "slots": [
+            {
+              "name": "deviceName",
+              "type": "AMAZON.Room"
+            },
+            {
+              "name": "deviceType",
+              "type": "DeviceType"
+            }
+          ],
+          "samples": [
+            "turn off the {deviceName} lights",
+            "turn off lights in the {deviceName}",
+            "switch off the {deviceName}",
+            "lights off in the {deviceName}",
+            "please turn off the {deviceName} lights",
+            "can you turn off the lights in {deviceName}",
+            "turn off {deviceType} in the {deviceName}",
+            "power off the {deviceName} {deviceType}",
+            "deactivate the {deviceName} lights",
+            "turn off everything in {deviceName}",
+            "switch off all {deviceType} in the {deviceName}",
+            "disable the {deviceName} {deviceType}",
+            "kill the {deviceName} lights",
+            "shut off the {deviceName}",
+            "I want the {deviceName} lights off"
+          ]
+        },
+        {
+          "name": "SetBrightnessIntent",
+          "slots": [
+            {
+              "name": "deviceName",
+              "type": "AMAZON.Room"
+            },
+            {
+              "name": "brightness",
+              "type": "AMAZON.NUMBER"
+            }
+          ],
+          "samples": [
+            "set {deviceName} lights to {brightness} percent",
+            "dim the {deviceName} to {brightness}",
+            "change brightness in {deviceName} to {brightness}",
+            "set the brightness to {brightness} in the {deviceName}",
+            "make the {deviceName} lights {brightness} percent",
+            "adjust {deviceName} brightness to {brightness}",
+            "dim the lights in {deviceName} to {brightness} percent",
+            "{deviceName} lights at {brightness}",
+            "set {deviceName} to {brightness} percent brightness",
+            "brighten the {deviceName} to {brightness}",
+            "lower the {deviceName} lights to {brightness} percent",
+            "change the light level in {deviceName} to {brightness}",
+            "I want {brightness} percent in the {deviceName}",
+            "put the {deviceName} lights at {brightness}",
+            "can you set {deviceName} brightness to {brightness}"
+          ]
+        },
+        {
+          "name": "SetColorIntent",
+          "slots": [
+            {
+              "name": "deviceName",
+              "type": "AMAZON.Room"
+            },
+            {
+              "name": "color",
+              "type": "AMAZON.Color"
+            }
+          ],
+          "samples": [
+            "set the {deviceName} lights to {color}",
+            "change the {deviceName} lights to {color}",
+            "make the {deviceName} {color}",
+            "turn the {deviceName} lights {color}",
+            "set {deviceName} color to {color}",
+            "change the color in {deviceName} to {color}",
+            "I want {color} lights in the {deviceName}",
+            "switch the {deviceName} to {color}",
+            "{color} lights in the {deviceName} please",
+            "can you make the {deviceName} lights {color}",
+            "put {color} on the {deviceName} lights",
+            "set {deviceName} lighting to {color}",
+            "{deviceName} in {color} please",
+            "change {deviceName} to {color} light",
+            "I'd like {color} in the {deviceName}"
+          ]
+        },
+        {
+          "name": "SetTemperatureIntent",
+          "slots": [
+            {
+              "name": "targetTemp",
+              "type": "AMAZON.NUMBER"
+            },
+            {
+              "name": "unit",
+              "type": "TemperatureUnit"
+            }
+          ],
+          "samples": [
+            "set the temperature to {targetTemp} degrees",
+            "set the thermostat to {targetTemp}",
+            "change the temperature to {targetTemp}",
+            "make it {targetTemp} degrees",
+            "I want {targetTemp} degrees",
+            "set temperature to {targetTemp} {unit}",
+            "turn the heat to {targetTemp}",
+            "set the ac to {targetTemp}",
+            "adjust thermostat to {targetTemp} degrees",
+            "change thermostat to {targetTemp}",
+            "bump the temperature to {targetTemp}",
+            "set it to {targetTemp} degrees {unit}",
+            "can you set the temperature to {targetTemp}",
+            "put the thermostat at {targetTemp}",
+            "I'd like it {targetTemp} degrees in here"
+          ]
+        },
+        {
+          "name": "GetTemperatureIntent",
+          "slots": [],
+          "samples": [
+            "what's the temperature",
+            "what is the current temperature",
+            "how warm is it",
+            "how cold is it",
+            "what's the thermostat set to",
+            "check the temperature",
+            "what is the thermostat at",
+            "tell me the temperature",
+            "what's the temperature inside",
+            "how hot is it in here",
+            "what's the current thermostat reading",
+            "check the thermostat"
+          ]
+        },
+        {
+          "name": "ActivateSceneIntent",
+          "slots": [
+            {
+              "name": "sceneName",
+              "type": "SceneName"
+            }
+          ],
+          "samples": [
+            "activate {sceneName} scene",
+            "set {sceneName} scene",
+            "turn on {sceneName}",
+            "activate {sceneName}",
+            "run the {sceneName} scene",
+            "start {sceneName} mode",
+            "I want {sceneName}",
+            "switch to {sceneName}",
+            "enable {sceneName} scene",
+            "set the house to {sceneName}",
+            "trigger {sceneName}",
+            "can you activate {sceneName}",
+            "put the house in {sceneName} mode",
+            "time for {sceneName}",
+            "it's {sceneName}"
+          ]
+        },
+        {
+          "name": "GetDeviceStatusIntent",
+          "slots": [
+            {
+              "name": "deviceName",
+              "type": "AMAZON.Room"
+            },
+            {
+              "name": "deviceType",
+              "type": "DeviceType"
+            }
+          ],
+          "samples": [
+            "what devices are on",
+            "what's turned on right now",
+            "check the {deviceName}",
+            "what's happening in the {deviceName}",
+            "are the {deviceName} lights on",
+            "what's the status of the {deviceName}",
+            "which devices are unavailable",
+            "are any devices offline",
+            "tell me about the house",
+            "status of the {deviceName}",
+            "what's on in the {deviceName}",
+            "is the {deviceName} on",
+            "are the {deviceName} {deviceType} on",
+            "check the {deviceName} {deviceType}"
+          ]
+        },
+        {
+          "name": "LockDeviceIntent",
+          "slots": [
+            {
+              "name": "deviceName",
+              "type": "AMAZON.Room"
+            }
+          ],
+          "samples": [
+            "lock the {deviceName} door",
+            "lock the {deviceName}",
+            "secure the {deviceName}",
+            "lock up the {deviceName}",
+            "bolt the {deviceName} door",
+            "can you lock the {deviceName}",
+            "please lock the {deviceName} door",
+            "make sure the {deviceName} is locked",
+            "lock the {deviceName} for me",
+            "secure the {deviceName} door",
+            "I want the {deviceName} locked",
+            "lock everything"
+          ]
+        },
+        {
+          "name": "UnlockDeviceIntent",
+          "slots": [
+            {
+              "name": "deviceName",
+              "type": "AMAZON.Room"
+            }
+          ],
+          "samples": [
+            "unlock the {deviceName} door",
+            "unlock the {deviceName}",
+            "open the {deviceName} lock",
+            "can you unlock the {deviceName}",
+            "please unlock the {deviceName} door",
+            "unbolt the {deviceName} door",
+            "let me in through the {deviceName}",
+            "unlock the {deviceName} for me",
+            "open the {deviceName}",
+            "unsecure the {deviceName}",
+            "I need the {deviceName} unlocked",
+            "unlock the {deviceName} please"
+          ]
+        },
+        {
           "name": "HomeSummaryIntent",
           "slots": [],
           "samples": [
@@ -142,6 +411,14 @@
           ]
         },
         {
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
           "name": "AMAZON.HelpIntent",
           "samples": []
         },
@@ -162,7 +439,128 @@
           "samples": []
         }
       ],
-      "types": []
+      "types": [
+        {
+          "name": "DeviceType",
+          "values": [
+            {
+              "id": "light",
+              "name": {
+                "value": "light",
+                "synonyms": ["lights", "lamp", "lamps", "bulb", "bulbs", "lighting"]
+              }
+            },
+            {
+              "id": "switch",
+              "name": {
+                "value": "switch",
+                "synonyms": ["switches", "plug", "plugs", "outlet", "outlets"]
+              }
+            },
+            {
+              "id": "thermostat",
+              "name": {
+                "value": "thermostat",
+                "synonyms": ["temperature", "heat", "heating", "cooling", "ac", "air conditioning", "hvac"]
+              }
+            },
+            {
+              "id": "lock",
+              "name": {
+                "value": "lock",
+                "synonyms": ["locks", "door lock", "deadbolt"]
+              }
+            },
+            {
+              "id": "camera",
+              "name": {
+                "value": "camera",
+                "synonyms": ["cameras", "security camera"]
+              }
+            },
+            {
+              "id": "sensor",
+              "name": {
+                "value": "sensor",
+                "synonyms": ["sensors", "motion sensor", "contact sensor", "door sensor"]
+              }
+            },
+            {
+              "id": "fan",
+              "name": {
+                "value": "fan",
+                "synonyms": ["fans", "ceiling fan"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SceneName",
+          "values": [
+            {
+              "id": "good_night",
+              "name": {
+                "value": "good night",
+                "synonyms": ["bedtime", "sleep mode", "night time", "nighttime"]
+              }
+            },
+            {
+              "id": "good_morning",
+              "name": {
+                "value": "good morning",
+                "synonyms": ["wake up", "morning routine", "sunrise"]
+              }
+            },
+            {
+              "id": "away",
+              "name": {
+                "value": "away",
+                "synonyms": ["vacation", "leaving", "out of house", "goodbye"]
+              }
+            },
+            {
+              "id": "home",
+              "name": {
+                "value": "home",
+                "synonyms": ["arrived", "back home", "welcome home", "i'm home"]
+              }
+            },
+            {
+              "id": "movie",
+              "name": {
+                "value": "movie",
+                "synonyms": ["movie time", "movie night", "theater mode", "cinema"]
+              }
+            },
+            {
+              "id": "relax",
+              "name": {
+                "value": "relax",
+                "synonyms": ["chill", "wind down", "evening", "relaxation"]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TemperatureUnit",
+          "values": [
+            {
+              "id": "f",
+              "name": {
+                "value": "fahrenheit",
+                "synonyms": ["f", "degrees fahrenheit", "degrees f"]
+              }
+            },
+            {
+              "id": "c",
+              "name": {
+                "value": "celsius",
+                "synonyms": ["c", "degrees celsius", "degrees c", "centigrade"]
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

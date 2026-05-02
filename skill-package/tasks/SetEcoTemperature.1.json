@@ -1,0 +1,32 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Set thermostat to eco mode temperature",
+    "version": "1"
+  },
+  "paths": {
+    "/SetEcoTemperature": {
+      "summary": "Sets the thermostat to an energy-saving temperature",
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "targetTemp": {
+                    "type": "number",
+                    "description": "Target temperature for eco mode",
+                    "minimum": 50,
+                    "maximum": 90,
+                    "default": 68
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

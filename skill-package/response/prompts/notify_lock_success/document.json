@@ -1,0 +1,31 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Done. The ${payload.result.deviceName} is locked.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "I've locked the ${payload.result.deviceName}.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "${payload.result.deviceName} is now secure.",
+          "when": "${payload.result != null}"
+        }
+      ]
+    }
+  }
+}

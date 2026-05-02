@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Sorry, I couldn't reach that device. It might be offline."
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Something went wrong. The device isn't responding."
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "I wasn't able to do that. The device may be unavailable."
+        }
+      ]
+    }
+  }
+}

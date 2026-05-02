@@ -1,0 +1,39 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "theme": "dark",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Container",
+      "width": "100vw",
+      "height": "100vh",
+      "alignItems": "center",
+      "justifyContent": "center",
+      "items": [
+        {
+          "type": "Text",
+          "text": "Scene Activated",
+          "fontSize": "28dp",
+          "fontWeight": "bold",
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "Text",
+          "text": "${payload.result.sceneName}",
+          "fontSize": "48dp",
+          "fontWeight": "bold",
+          "color": "#4CAF50",
+          "paddingTop": "20dp"
+        },
+        {
+          "type": "Text",
+          "text": "All devices adjusted",
+          "fontSize": "20dp",
+          "color": "#AAAAAA",
+          "paddingTop": "10dp"
+        }
+      ]
+    }
+  }
+}

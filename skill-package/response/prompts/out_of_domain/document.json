@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "I'm not sure how to help with that. I can control your smart home devices. Try asking about lights, temperature, or scenes."
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "That's outside what I can do right now. I'm best with lights, thermostat, scenes, and device status."
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "I didn't understand that. Try asking me to turn on lights, check the temperature, or activate a scene."
+        }
+      ]
+    }
+  }
+}

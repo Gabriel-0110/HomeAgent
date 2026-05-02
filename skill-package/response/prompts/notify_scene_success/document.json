@@ -1,0 +1,31 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Done. The ${payload.result.sceneName} scene is active.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "I've activated ${payload.result.sceneName}.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "${payload.result.sceneName} is now on.",
+          "when": "${payload.result != null}"
+        }
+      ]
+    }
+  }
+}

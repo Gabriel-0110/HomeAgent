@@ -1,0 +1,31 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Done. The ${payload.result.deviceName} lights are now ${payload.result.color}.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Changed the ${payload.result.deviceName} to ${payload.result.color}.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "${payload.result.deviceName} is set to ${payload.result.color}.",
+          "when": "${payload.result != null}"
+        }
+      ]
+    }
+  }
+}

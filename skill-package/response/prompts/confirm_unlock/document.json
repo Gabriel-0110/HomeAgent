@@ -1,0 +1,28 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Are you sure you want to unlock the ${payload.deviceName}? Please confirm."
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "I need to confirm. Unlock the ${payload.deviceName} door?"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "For safety, please confirm: unlock the ${payload.deviceName}?"
+        }
+      ]
+    }
+  }
+}

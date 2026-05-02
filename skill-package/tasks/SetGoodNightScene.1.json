@@ -1,0 +1,24 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Activate the good night scene",
+    "version": "1"
+  },
+  "paths": {
+    "/SetGoodNightScene": {
+      "summary": "Activates the predefined good night scene - dims lights, locks doors, adjusts thermostat",
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

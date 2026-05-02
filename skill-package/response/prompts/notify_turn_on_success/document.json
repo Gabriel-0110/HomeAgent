@@ -1,0 +1,31 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Done. The ${payload.result.deviceName} lights are on.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Got it. I turned on the ${payload.result.deviceName} lights.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "The ${payload.result.deviceName} is now on.",
+          "when": "${payload.result != null}"
+        }
+      ]
+    }
+  }
+}

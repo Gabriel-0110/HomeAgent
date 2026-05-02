@@ -1,0 +1,31 @@
+{
+  "type": "APLA",
+  "version": "0.91",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Selector",
+      "strategy": "random",
+      "items": [
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "It's currently ${payload.result.currentTemp} degrees. The thermostat is set to ${payload.result.targetTemp}.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "The temperature is ${payload.result.currentTemp} degrees right now, with the target at ${payload.result.targetTemp}.",
+          "when": "${payload.result != null}"
+        },
+        {
+          "type": "Speech",
+          "contentType": "PlainText",
+          "content": "Current temperature is ${payload.result.currentTemp}. Target is ${payload.result.targetTemp} degrees.",
+          "when": "${payload.result != null}"
+        }
+      ]
+    }
+  }
+}

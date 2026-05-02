@@ -1,0 +1,56 @@
+{
+  "type": "APL",
+  "version": "2024.3",
+  "theme": "dark",
+  "mainTemplate": {
+    "parameters": ["payload"],
+    "item": {
+      "type": "Container",
+      "width": "100vw",
+      "height": "100vh",
+      "paddingLeft": "40dp",
+      "paddingTop": "40dp",
+      "paddingRight": "40dp",
+      "items": [
+        {
+          "type": "Text",
+          "text": "Home Agent",
+          "fontSize": "28dp",
+          "fontWeight": "bold",
+          "color": "#FFFFFF"
+        },
+        {
+          "type": "Text",
+          "text": "${payload.result.deviceName}",
+          "fontSize": "42dp",
+          "fontWeight": "bold",
+          "color": "#00BFFF",
+          "paddingTop": "20dp"
+        },
+        {
+          "type": "Text",
+          "text": "Status: ${payload.result.state}",
+          "fontSize": "24dp",
+          "color": "#CCCCCC",
+          "paddingTop": "10dp"
+        },
+        {
+          "type": "Text",
+          "text": "Brightness: ${payload.result.brightness}%",
+          "fontSize": "20dp",
+          "color": "#AAAAAA",
+          "paddingTop": "8dp",
+          "when": "${payload.result.brightness != null}"
+        },
+        {
+          "type": "Text",
+          "text": "Color: ${payload.result.color}",
+          "fontSize": "20dp",
+          "color": "#AAAAAA",
+          "paddingTop": "8dp",
+          "when": "${payload.result.color != null}"
+        }
+      ]
+    }
+  }
+}
