@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends
 from .. import config, profiles as profile_manager
 from ..auth import verify_token
 from ..clients import home_assistant_client, ollama_client
+from ..llm import provider as llm_provider
 from ..voice import sanitize_for_voice
 
 logger = logging.getLogger(__name__)
@@ -36,6 +37,9 @@ async def alexa_message(body: dict):
 
     if mode == "control":
         return _handle_control(message)
+
+    if mode == "daemon" or intent == "DaemonIntent":
+        return _handle_daemon_chat(message)
 
     if mode == "chat" or intent == "TalkToAgentIntent":
         return _handle_chat(message, profile_name)
@@ -182,6 +186,27 @@ def _handle_control(message: str) -> dict:
         "reply": f"I {verb} the {friendly}.",
         "control_executed": True,
         "dry_run": False,
+        "should_end_session": False,
+    }
+
+
+def _handle_daemon_chat(message: str) -> dict:
+    """Route a message through the Daemon persona profile.
+
+    Uses the ``daemon`` profile if present, otherwise falls back to the
+    active profile.  Device control is intentionally excluded here — Daemon
+    responses are read-only; control actions are handled by ``_handle_control``.
+    """
+    profiles = profile_manager.list_profiles()
+    profile = profiles.get("daemon") or profile_manager.get_active_profile()
+
+    ha_context = _build_ha_context()
+    reply = llm_provider.chat(message, profile=profile, context=ha_context)
+
+    return {
+        "reply": sanitize_for_voice(reply),
+        "card_text": reply,
+        "persona": "daemon",
         "should_end_session": False,
     }
 

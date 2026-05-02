@@ -119,6 +119,29 @@
           ]
         },
         {
+          "name": "DaemonIntent",
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "daemon {query}",
+            "ask daemon {query}",
+            "hey daemon {query}",
+            "daemon tell me {query}",
+            "daemon what about {query}",
+            "daemon can you {query}",
+            "daemon please {query}",
+            "ask daemon about {query}",
+            "daemon how about {query}",
+            "daemon I need {query}",
+            "daemon check {query}",
+            "daemon what is {query}"
+          ]
+        },
+        {
           "name": "AMAZON.HelpIntent",
           "samples": []
         },

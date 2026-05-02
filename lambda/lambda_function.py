@@ -12,7 +12,6 @@ from ask_sdk_core.dispatch_components import (
 )
 from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_core.skill_builder import SkillBuilder
-from ask_sdk_model import Response
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -22,8 +21,8 @@ logger.setLevel(logging.INFO)
 # Configuration
 # ---------------------------------------------------------------------------
 
-GATEWAY_URL = os.environ.get("HOME_AGENT_GATEWAY_URL", "https://homeagent.uxnify.com").rstrip("/")
-GATEWAY_TOKEN = os.environ.get("HOME_AGENT_GATEWAY_TOKEN", "c93026abbe9fedfa50b1e563496e260315d95c103f998a0fe12daf7237ca07cb").strip()
+GATEWAY_URL = os.environ.get("HOME_AGENT_GATEWAY_URL", "").rstrip("/")
+GATEWAY_TOKEN = os.environ.get("HOME_AGENT_GATEWAY_TOKEN", "").strip()
 
 try:
     REQUEST_TIMEOUT_SECONDS = float(os.environ.get("REQUEST_TIMEOUT_SECONDS", "8"))
@@ -78,6 +77,70 @@ def sanitize_for_voice(text, max_chars=None):
     if len(cleaned) > max_chars:
         cleaned = cleaned[: max_chars - 1].rstrip() + "…"
     return cleaned
+
+
+# ---------------------------------------------------------------------------
+# Daemon SSML utilities
+# ---------------------------------------------------------------------------
+
+_SSML_ESCAPE = str.maketrans({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"})
+
+_DAEMON_KEYWORDS_DRAMATIC = frozenset(["turn off", "lock", "shut", "close", "disable", "stop", "dark", "silence"])
+_DAEMON_KEYWORDS_PLAYFUL = frozenset(["music", "play", "good", "love", "bedroom", "relax", "beautiful", "wonderful"])
+_DAEMON_KEYWORDS_DEMONIC = frozenset(["hell", "power", "ultimate", "command", "rule", "destroy", "dominate", "obey"])
+
+
+def _escape_ssml(text):
+    """Escape XML special characters for safe SSML embedding."""
+    return str(text).translate(_SSML_ESCAPE)
+
+
+def _choose_daemon_ssml(text, query):
+    """Wrap LLM text in Daemon-flavoured SSML based on query keywords.
+
+    Flavor selection (first match wins):
+      dramatic  → query mentions commands like lock / turn off / dark
+      playful   → query mentions leisure / affection / music
+      demonic   → query invokes power / domination themes
+      default   → Daemon's signature low, slow Matthew voice
+    """
+    safe_text = _escape_ssml(sanitize_for_voice(text))
+    q = (query or "").lower()
+
+    if any(kw in q for kw in _DAEMON_KEYWORDS_DRAMATIC):
+        # Commanding, dark delivery
+        return (
+            '<speak><voice name="Matthew">'
+            '<prosody pitch="-25%" rate="slow">'
+            "{text}"
+            "</prosody></voice></speak>"
+        ).format(text=safe_text)
+
+    if any(kw in q for kw in _DAEMON_KEYWORDS_PLAYFUL):
+        # Flirtatious, energetic delivery
+        return (
+            '<speak><voice name="Matthew">'
+            '<prosody pitch="+5%" rate="fast">'
+            "{text}"
+            "</prosody></voice></speak>"
+        ).format(text=safe_text)
+
+    if any(kw in q for kw in _DAEMON_KEYWORDS_DEMONIC):
+        # Full demonic gravitas
+        return (
+            '<speak><voice name="Matthew">'
+            '<prosody pitch="-30%" rate="x-slow">'
+            '<emphasis level="strong">{text}</emphasis>'
+            "</prosody></voice></speak>"
+        ).format(text=safe_text)
+
+    # Default Daemon signature voice — low and theatrical
+    return (
+        '<speak><voice name="Matthew">'
+        '<prosody pitch="-10%" rate="slow">'
+        "{text}"
+        "</prosody></voice></speak>"
+    ).format(text=safe_text)
 
 
 # ---------------------------------------------------------------------------
@@ -226,6 +289,23 @@ def _speak(handler_input, reply, card_text=None, reprompt=None, end_session=Fals
     return builder.response
 
 
+def _speak_ssml(handler_input, ssml, plain_text, reprompt=None, end_session=False):
+    """Build an Alexa response with raw SSML speech.
+
+    ``ssml`` is passed directly to Alexa (must be a valid ``<speak>…</speak>``
+    string).  ``plain_text`` is the sanitized version stored for RepeatLastResponseIntent.
+    """
+    builder = handler_input.response_builder.speak(ssml)
+
+    if not end_session:
+        prompt = sanitize_for_voice(reprompt) if reprompt else "What else do you need, darling?"
+        builder = builder.ask(prompt)
+
+    builder = builder.set_should_end_session(bool(end_session))
+    _store_last(handler_input, plain_text)
+    return builder.response
+
+
 def _simple_card(text):
     """Build a SimpleCard if the SDK supports it; otherwise return None."""
     try:
@@ -305,6 +385,38 @@ class TalkToAgentIntentHandler(AbstractRequestHandler):
             message=message,
             profile=profile,
         )
+
+
+class DaemonIntentHandler(AbstractRequestHandler):
+    """Daemon persona — routes to the daemon profile and wraps reply in SSML."""
+
+    def can_handle(self, handler_input):
+        return ask_utils.is_intent_name("DaemonIntent")(handler_input)
+
+    def handle(self, handler_input):
+        query = _get_slot_value(handler_input, "query")
+        if not query:
+            ssml = '<speak><voice name="Matthew"><prosody pitch="-10%" rate="slow">Yes? What do you need from me?</prosody></voice></speak>'
+            return _speak_ssml(handler_input, ssml, "Yes? What do you need from me?")
+
+        payload = build_payload(
+            handler_input,
+            intent_name="DaemonIntent",
+            mode="daemon",
+            message=query,
+            profile="daemon",
+        )
+        try:
+            data = call_gateway(payload)
+        except GatewayError as exc:
+            return _speak(handler_input, str(exc))
+
+        reply = data.get("reply") or "I had nothing to say about that. Surprising, I know."
+        end_session = bool(data.get("should_end_session", False))
+
+        ssml = _choose_daemon_ssml(reply, query)
+        plain_text = sanitize_for_voice(reply)
+        return _speak_ssml(handler_input, ssml, plain_text, end_session=end_session)
 
 
 class HomeSummaryIntentHandler(AbstractRequestHandler):
@@ -481,6 +593,7 @@ sb = SkillBuilder()
 
 sb.add_request_handler(LaunchRequestHandler())
 sb.add_request_handler(TalkToAgentIntentHandler())
+sb.add_request_handler(DaemonIntentHandler())
 sb.add_request_handler(HomeSummaryIntentHandler())
 sb.add_request_handler(AgentStatusIntentHandler())
 sb.add_request_handler(SetModelProfileIntentHandler())

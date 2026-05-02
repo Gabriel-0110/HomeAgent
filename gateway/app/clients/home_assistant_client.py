@@ -1,11 +1,12 @@
 """Home Assistant read-only client and device control (Phase 2)."""
 
+from __future__ import annotations
+
 import json
 import logging
 import re
 import urllib.error
 import urllib.request
-from typing import Optional
 
 from .. import config
 
@@ -24,7 +25,7 @@ _MOTION_KEYWORDS = ("motion", "occupancy", "presence")
 # ─── internal helper ─────────────────────────────────────────────────────────
 
 
-def _ha_request(path: str, timeout: Optional[float] = None) -> "dict | list":
+def _ha_request(path: str, timeout: float | None = None) -> "dict | list":
     """Make an authenticated GET request to Home Assistant.
 
     Raises urllib.error.URLError / OSError on network failure.
@@ -342,7 +343,7 @@ def parse_control_intent(message: str) -> dict:
         error         : "no_control_intent" | "no_match" | None
     """
     msg = message.strip()
-    action: Optional[str] = None
+    action: str | None = None
     target_phrase = ""
 
     for pat in _OFF_PATTERNS:
