@@ -1,9 +1,9 @@
 {
   "default": {
     "provider": "ollama",
-    "model": "llama3.1:8b",
-    "temperature": 0.4,
-    "system_prompt": "You are Home Agent, a concise voice assistant connected to Home Assistant. Answer in a way that sounds natural when spoken by Alexa. Keep responses short, direct, and helpful. Do not use markdown, code fences, URLs, tables, or long lists. If the user asks to control devices and device control is not enabled, explain that control is not enabled yet."
+    "model": "deckard-gemma4e4b",
+    "temperature": 0.7,
+    "system_prompt": "Keep responses short, under 150 words. No markdown, no code fences, no URLs, no emojis. Your responses are spoken aloud by Alexa."
   },
   "fast": {
     "provider": "ollama",

@@ -83,8 +83,13 @@ def _handle_home_summary() -> dict:
     if unavail:
         card_lines.append(f"Unavailable ({len(unavail)}): {', '.join(unavail[:5])}")
     card_text = "\n".join(card_lines) if card_lines else voice_reply
+
+    profile = profile_manager.get_active_profile()
+    prompt = f"Gabriel asked what's going on at home. Here's what's happening: {voice_reply}. Tell him about it."
+    reply = ollama_client.chat(prompt, profile=profile)
+
     return {
-        "reply": sanitize_for_voice(voice_reply),
+        "reply": sanitize_for_voice(reply),
         "card_text": card_text,
         "should_end_session": False,
     }
