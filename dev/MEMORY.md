@@ -605,7 +605,7 @@ Last test results:
 Agents must keep this list current.
 
 | ID | Severity | Area | Issue | Status | Owner/Agent | Notes |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | KI-001 | high | Interaction Model | `invocationName` is `"change me"`, must be changed to `"home agent"` | open | Phase 1 Builder | Blocks all testing |
 | KI-002 | medium | Interaction Model | Only `HelloWorldIntent` exists; need `TalkToAgentIntent` + 4 custom intents | open | Phase 1 Builder | |
 | KI-003 | low | Lambda | `utils.py` is unused S3 boilerplate from template, can be deleted | fixed | Phase 2 Builder | Deleted in Phase 2 |
@@ -644,7 +644,7 @@ needs_user_input
 Agents must add major decisions here.
 
 | Date | Decision | Reason | Made by |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 2026-04-30 | Use `home agent` as invocation name | Lowercase, two-word, Alexa-compatible, readable | User/Assistant |
 | 2026-04-30 | MVP is read-only for Home Assistant | Safety before device control | User/Assistant |
 | 2026-04-30 | Ollama is first model provider | Local-first MVP | User/Assistant |
@@ -692,14 +692,18 @@ Brief summary of what the user asked.
 ### Tests/checks run
 
 ```bash
+
 command here
-```
+
+```text
 
 ### Test/check results
 
 ```text
+
 result here
-```
+
+```text
 
 ### Next recommended step
 
@@ -708,6 +712,7 @@ One clear next action.
 ### Notes for next agent
 
 Anything important another agent needs to know.
+
 ```
 
 ---
@@ -764,7 +769,8 @@ Save this file as `MEMORY.md` in the project root next to `AGENTS.md`, then run 
 #### Notes for next agent
 
 Read `AGENTS.md` first, then this file. Start with Phase 0 only and do not change code during Phase 0.
-```
+
+```text
 
 ---
 
@@ -816,16 +822,20 @@ Inspect the existing Alexa Skill project structure, identify all key files, prod
 #### Tests/checks run
 
 ```bash
+
 git status --short
 find . -maxdepth 3 -type f | sort | sed 's#^\./##'
-```
+
+```text
 
 #### Test/check results
 
 ```text
+
 git status: M .gitignore (pre-existing modification)
 file tree: confirmed structure matches documented map
-```
+
+```text
 
 #### Next recommended step
 
@@ -886,6 +896,7 @@ Proceed to Phase 1 — Alexa Interaction Model. Set invocation name to `"home ag
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/SKILLS.md.
 
 Follow them as the source of truth.
@@ -895,16 +906,19 @@ Work only on: Phase 1 — Alexa Interaction Model.
 Role: Builder.
 
 Allowed paths:
+
 - skill-package/interactionModels/
 - dev/MEMORY.md
 - dev/TASKS.md
 
 Blocked paths:
+
 - lambda/
 - gateway/
 
 Set invocation name to "home agent". Add TalkToAgentIntent, HomeSummaryIntent, AgentStatusIntent, SetModelProfileIntent, RepeatLastResponseIntent with appropriate slots and samples. Validate JSON. Update dev/MEMORY.md and dev/TASKS.md.
-```
+
+```text
 
 ---
 
@@ -956,20 +970,24 @@ Build the Alexa interaction model: set invocation name to `"home agent"`, add al
 #### Tests/checks run
 
 ```bash
+
 python3 -m json.tool skill-package/interactionModels/custom/en-US.json > /dev/null
 git diff --check
 git status --short
 git diff -- skill-package/ | grep -iE '(token|secret|password|key=|bearer|credential)'
-```
+
+```text
 
 #### Test/check results
 
 ```text
+
 JSON: valid
 Whitespace: clean
 Secrets: none
 Status: M .gitignore, M dev/MEMORY.md, M dev/TASKS.md, M skill-package/interactionModels/custom/en-US.json
-```
+
+```text
 
 #### Next recommended step
 
@@ -1033,6 +1051,7 @@ Proceed to Phase 2 — Alexa-hosted Python Lambda Backend. Implement all intent 
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/SKILLS.md.
 
 Follow them as the source of truth.
@@ -1042,6 +1061,7 @@ Work only on: Phase 2 — Alexa-hosted Python Lambda Backend.
 Role: Builder.
 
 Allowed paths:
+
 - lambda/
 - tests/events/
 - scripts/
@@ -1049,11 +1069,13 @@ Allowed paths:
 - dev/TASKS.md
 
 Blocked paths:
+
 - skill-package/ (unless fixing a blocking mismatch)
 - gateway/
 
 Implement all intent handlers matching the interaction model in en-US.json. Add gateway HTTP client, voice response sanitizer, session attribute storage for repeat, timeout handling, safe error responses. Delete unused utils.py. Update requirements.txt if needed. Update dev/MEMORY.md and dev/TASKS.md.
-```
+
+```text
 
 ---
 
@@ -1130,22 +1152,26 @@ gateway HTTP client, voice sanitizer, session attributes, safe error handling.
 #### Tests/checks run
 
 ```bash
+
 python3 -m py_compile lambda/lambda_function.py
 python3 -m py_compile scripts/test_lambda_event.py
 for f in tests/events/*.json; do python3 -m json.tool "$f" >/dev/null; done
 git status --short
 git diff --check
-```
+
+```text
 
 #### Test/check results
 
 ```text
+
 py_compile: ok
 JSON validation: ok for all 7 fixtures
 git status: scoped to allowed paths (+ pre-existing M .gitignore, dev/skills/ rename)
 git diff --check: clean
 Secret scan: no tokens, urls, or credentials in any committed file
-```
+
+```text
 
 #### Next recommended step
 
@@ -1224,6 +1250,7 @@ Lambda already speaks.
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Follow them as the source of truth.
@@ -1233,6 +1260,7 @@ Work only on: Phase 3 — Home Agent Gateway.
 Role: Builder.
 
 Allowed paths:
+
 - gateway/
 - .env.example
 - README.md
@@ -1240,6 +1268,7 @@ Allowed paths:
 - dev/TASKS.md
 
 Blocked paths:
+
 - skill-package/
 - lambda/ (unless schema mismatch requires a tiny fix)
 
@@ -1249,7 +1278,8 @@ request/response schema documented in dev/MEMORY.md. Add bearer-token
 auth, config loader, profile manager, and a voice-safe response
 sanitizer. No Home Assistant or Ollama integration yet — those are
 Phases 4 and 5. Update dev/MEMORY.md and dev/TASKS.md.
-```
+
+```text
 
 ---
 
@@ -1325,24 +1355,28 @@ Build the FastAPI gateway service that receives Alexa Lambda requests and routes
 #### Tests/checks run
 
 ```bash
+
 python3 -m compileall gateway
 python3 -m json.tool gateway/config/model_profiles.json
 python3 -c "import gateway.app.config; import gateway.app.voice; import gateway.app.profiles"
 git diff --check
 git status --short
 grep -rn 'token\|secret\|password\|credential\|api_key' gateway/ .env.example
-```
+
+```text
 
 #### Test/check results
 
 ```text
+
 compileall: all 12 Python files compile OK
 JSON: model_profiles.json valid
 Core imports: OK (no FastAPI needed)
 Full app import: fails (expected — FastAPI not installed in system Python)
 Whitespace: clean
 Secrets: no actual values found, only env var placeholders and code references
-```
+
+```text
 
 #### Next recommended step
 
@@ -1407,6 +1441,7 @@ Proceed to Phase 4 — Home Assistant Read-only Integration. Expand `gateway/app
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Follow them as the source of truth.
@@ -1416,6 +1451,7 @@ Work only on: Phase 4 — Home Assistant Read-only Integration.
 Role: Builder.
 
 Allowed paths:
+
 - gateway/
 - tests/
 - scripts/
@@ -1423,12 +1459,14 @@ Allowed paths:
 - dev/TASKS.md
 
 Blocked paths:
+
 - skill-package/
 - lambda/
 - POST /api/services/* (device control is Phase 9)
 
 Expand gateway/app/clients/home_assistant_client.py with full read-only state summarization: lights on, switches on, unavailable entities, open doors/windows/contact sensors, unavailable cameras, climate state. All via GET /api/states only. Update dev/MEMORY.md and dev/TASKS.md.
-```
+
+```text
 
 ---
 
@@ -1473,17 +1511,21 @@ Implement the full Home Assistant read-only integration as specified in `dev/pro
 ### Tests/checks run
 
 ```bash
+
 python -m compileall gateway/app/clients/home_assistant_client.py gateway/app/routes/alexa.py scripts/test_ha_client.py
-```
+
+```text
 
 ### Test/check results
 
 ```text
+
 Compiling 'gateway/app/clients/home_assistant_client.py'...
 Compiling 'gateway/app/routes/alexa.py'...
 Compiling 'scripts/test_ha_client.py'...
 (no errors)
-```
+
+```text
 
 ### Commit status
 
@@ -1492,6 +1534,7 @@ Safe to commit: `gateway/app/clients/home_assistant_client.py`, `gateway/app/rou
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Work only on: Phase 5 — Ollama Local Model Integration (prompt 06).
@@ -1499,6 +1542,7 @@ Work only on: Phase 5 — Ollama Local Model Integration (prompt 06).
 Role: Builder.
 
 Allowed paths:
+
 - gateway/
 - tests/
 - scripts/
@@ -1506,12 +1550,14 @@ Allowed paths:
 - dev/TASKS.md
 
 Blocked paths:
+
 - skill-package/
 - lambda/
 - ENABLE_HOME_CONTROL=true (device control is Phase 9)
 
 Expand gateway/app/clients/ollama_client.py with a full chat implementation that passes the active model profile (system prompt, model name, temperature). Make sure timeouts are applied and error replies are voice-safe.
-```
+
+```text
 
 ---
 
@@ -1573,21 +1619,25 @@ Implement full Ollama integration: health check with model listing, list_models(
 #### Tests/checks run
 
 ```bash
+
 python3 -m compileall gateway
 python3 -m json.tool gateway/config/model_profiles.json
 git diff --check
 git status --short
 git diff -- gateway/ | grep -iE '^[+]' | grep -iE 'token|secret|password|api_key'
-```
+
+```text
 
 #### Test/check results
 
 ```text
+
 compileall: all 12 Python files compile OK
 JSON: model_profiles.json valid
 Whitespace: clean
 Secrets: none
-```
+
+```text
 
 #### Next recommended step
 
@@ -1650,6 +1700,7 @@ Proceed to Phase 6 — Local testing / simulation. Add test scripts for gateway 
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Work only on: Phase 6 — Tests and Local Simulation.
@@ -1657,13 +1708,15 @@ Work only on: Phase 6 — Tests and Local Simulation.
 Role: Builder.
 
 Allowed paths:
+
 - tests/
 - scripts/
 - dev/MEMORY.md
 - dev/TASKS.md
 
 Add test event fixtures, Lambda local simulation script, gateway test script, and pytest tests where practical. Update dev/MEMORY.md and dev/TASKS.md.
-```
+
+```text
 
 ---
 
@@ -1705,6 +1758,7 @@ Finish Phase 4 — Home Assistant read-only integration.
 ### Tests/checks run
 
 ```bash
+
 python3 -m py_compile scripts/test_ha_client.py
 python3 -m compileall gateway
 python3 -m json.tool gateway/config/model_profiles.json >/dev/null
@@ -1712,18 +1766,21 @@ python3 scripts/test_ha_client.py || true
 rg -n "POST|call_service|/api/services" gateway/app/clients/home_assistant_client.py
 git diff --check
 git status --short --untracked-files=all
-```
+
+```text
 
 ### Test/check results
 
 ```text
+
 py_compile: ok
 compileall: ok
 model_profiles.json: valid
 test_ha_client.py: missing-token paths return safe not-configured output
 read-only safety scan: committed Phase 4 code has no service-call endpoint; current unstaged working tree contains later device-control code and was not committed
 git diff --check: clean
-```
+
+```text
 
 ### Next recommended step
 
@@ -1782,10 +1839,12 @@ Cleanly separate or review the uncommitted device-control work before continuing
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Review the uncommitted device-control changes only. Do not commit them unless they match the safe device-control phase requirements.
-```
+
+```text
 
 ---
 
@@ -1837,18 +1896,22 @@ Implement safe, allowlist-gated Home Assistant device control from Alexa voice r
 ### Tests/checks run
 
 ```bash
+
 python -m compileall gateway/app/config.py gateway/app/clients/home_assistant_client.py gateway/app/routes/alexa.py
 python -m json.tool gateway/config/home_control_allowlist.json
 python - (inline parse_control_intent smoke test, 5 cases)
-```
+
+```text
 
 ### Test/check results
 
 ```text
+
 All compile clean.
 JSON validates.
 5/5 parse_control_intent cases pass.
-```
+
+```text
 
 ### Commit status
 
@@ -1857,6 +1920,7 @@ Safe to commit: `gateway/app/config.py`, `gateway/app/clients/home_assistant_cli
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Work only on: Phase 6 — Local Testing and Simulation (prompt 10).
@@ -1864,16 +1928,19 @@ Work only on: Phase 6 — Local Testing and Simulation (prompt 10).
 Role: Builder.
 
 Allowed paths:
+
 - tests/
 - scripts/
 - dev/MEMORY.md
 - dev/TASKS.md
 
 Blocked paths:
+
 - skill-package/
 - lambda/ (unless fixing a blocking test import)
 - ENABLE_HOME_CONTROL=true in test defaults
-```
+
+```text
 
 ---
 
@@ -1925,23 +1992,27 @@ Proceed with prompt 11 or any pending previous task. Prompt 11 is blocked until 
 ### Tests/checks run
 
 ```bash
+
 python3 -m compileall lambda gateway scripts
 for f in tests/events/*.json; do python3 -m json.tool "$f" >/dev/null || exit 1; done
 python3 scripts/test_lambda_event.py tests/events/launch_request.json || true
 python3 -m pytest || true
 git diff --check
 git status --short --untracked-files=all
-```
+
+```text
 
 ### Test/check results
 
 ```text
+
 compileall: passed
 event fixture JSON validation: passed
 lambda runner: cleanly reported missing ask-sdk-core dependency
 pytest: unavailable in system Python
 diff check: clean
-```
+
+```text
 
 ### Next recommended step
 
@@ -2006,6 +2077,7 @@ Proceed to Phase 7 — Deployment / Tunnel Documentation, then prompt 11 certifi
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Work only on: Phase 7 — Deployment / Tunnel Documentation.
@@ -2013,12 +2085,14 @@ Work only on: Phase 7 — Deployment / Tunnel Documentation.
 Role: Documentation finisher.
 
 Allowed paths:
+
 - docs/
 - README.md
 - .env.example
 - dev/MEMORY.md
 - dev/TASKS.md
-```
+
+```text
 
 ---
 
@@ -2067,22 +2141,26 @@ Add pytest tests, gateway test script, and verify all existing test fixtures. Co
 #### Tests/checks run
 
 ```bash
+
 python3 -m compileall scripts tests
 python3 -m json.tool tests/events/*.json
 python3 -m pytest tests/ -v
 git diff --check
 git status --short
-```
+
+```text
 
 #### Test/check results
 
 ```text
+
 compileall: all files OK
 JSON fixtures: all 7 valid
 pytest: 31 passed, 0 failed (0.06s)
 Whitespace: clean
 Secrets: none
-```
+
+```text
 
 #### Next recommended step
 
@@ -2144,6 +2222,7 @@ Proceed to Phase 7 — Deployment / Tunnel Documentation (prompt 08).
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Work only on: Phase 7 — Deployment / Tunnel Documentation (prompt 08).
@@ -2151,6 +2230,7 @@ Work only on: Phase 7 — Deployment / Tunnel Documentation (prompt 08).
 Role: Documentation finisher.
 
 Allowed paths:
+
 - docs/
 - README.md
 - .env.example
@@ -2158,13 +2238,15 @@ Allowed paths:
 - dev/TASKS.md
 
 Document how Alexa-hosted Lambda reaches the local gateway. Cover Cloudflare Tunnel, Tailscale Funnel, ngrok. Include HTTPS requirement, bearer token requirement, troubleshooting, and test curl commands.
-```
+
+```text
 
 ---
 
 ## Handoff — Prompt 12 — Final Integration Pass
 
 ### Completed
+
 - Ran full Python syntax check (`python -m compileall`) across all 17 `.py` files — zero errors
 - Validated all JSON files: en-US.json, model_profiles.json, home_control_allowlist.json — all well-formed
 - Verified invocation name is exactly `home agent`
@@ -2177,11 +2259,13 @@ Document how Alexa-hosted Lambda reaches the local gateway. Cover Cloudflare Tun
 - Expanded `.gitignore` to cover `.env`, `*.env`, `*.pem`, `*.key`, `__pycache__/`, `*.pyc`, `.venv/`, `venv/`
 
 ### Files changed
+
 - `.env.example` — added HOME_CONTROL_ALLOWED_DOMAINS and HOME_CONTROL_ALLOWLIST
-- `.gitignore` — added .env, *.pem, *.key, __pycache__, *.pyc, .venv patterns
+- `.gitignore` — added .env, *.pem,*.key, **pycache**, *.pyc, .venv patterns
 - `dev/TASKS.md` — updated current_phase to Phase 12 complete
 
 ### Tests/checks run
+
 - `python -m compileall lambda/ gateway/ scripts/`
 - `python -m json.tool` on all JSON config and model files
 - `git diff --check` (whitespace check)
@@ -2194,6 +2278,7 @@ Document how Alexa-hosted Lambda reaches the local gateway. Cover Cloudflare Tun
 - Literal secrets scan
 
 ### Test/check results
+
 - All 17 Python files compile without errors
 - All JSON files valid
 - Invocation name: PASS (`home agent`)
@@ -2205,13 +2290,16 @@ Document how Alexa-hosted Lambda reaches the local gateway. Cover Cloudflare Tun
 - Secrets scan: PASS
 
 ### Issues found
+
 - `.env.example` was missing `HOME_CONTROL_ALLOWED_DOMAINS` and `HOME_CONTROL_ALLOWLIST` added in Phase 7
 - `.gitignore` was missing `.env` and Python build artifact patterns
 
 ### Issues fixed
+
 - Both gaps above fixed in this pass
 
 ### Issues still open
+
 - Alexa console build not run — interaction model JSON validates locally but Alexa skill build could surface NLU errors
 - No live HA test — smoke tests use local allowlist only; production test requires real HA + token
 - Alexa-hosted Lambda cannot reach `localhost` — requires HTTPS tunnel (prompt 08 pending)
@@ -2219,11 +2307,13 @@ Document how Alexa-hosted Lambda reaches the local gateway. Cover Cloudflare Tun
 - Prompts 08 (deployment/tunnel), 09 (README docs), 10 (tests/local sim), 11 (certification/privacy), 13 (cross-agent reviewer) are all still pending
 
 ### Recommended next step
+
 Run prompt 13 — Cross-Agent Code Reviewer — for a final independent review before deployment. Or run prompt 08 (deployment/tunnel docs) if tunnel setup is the priority.
 
 ### Warnings for next agent
+
 - Do NOT enable device control by default — `ENABLE_HOME_CONTROL` must remain `false` unless user explicitly enables it
-- Lambda must use HTTPS URL for gateway (not http://localhost)
+- Lambda must use HTTPS URL for gateway (not <http://localhost>)
 - The `SetModelProfileIntent` is the correct intent name — `SetProfileIntent` is NOT used anywhere
 - The `tests/` directory has events JSON but no pytest test files — prompt 10 would add those
 
@@ -2274,17 +2364,21 @@ Document how Alexa-hosted Lambda reaches the local gateway securely. Cover all t
 #### Tests/checks run
 
 ```bash
+
 git diff --check
 git status --short
 grep for actual secret values in docs/deployment.md
-```
+
+```text
 
 #### Test/check results
 
 ```text
+
 Whitespace: clean
 Secrets: none (only placeholders)
-```
+
+```text
 
 #### Next recommended step
 
@@ -2340,6 +2434,7 @@ Proceed to Phase 8 — Certification / Privacy Review (prompt 11).
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Work only on: Phase 8 — Certification / Privacy Review (prompt 11).
@@ -2347,19 +2442,22 @@ Work only on: Phase 8 — Certification / Privacy Review (prompt 11).
 Role: Reviewer.
 
 Allowed paths:
+
 - docs/
 - README.md
 - dev/MEMORY.md
 - dev/TASKS.md
 
 Review the full project for Alexa certification readiness, privacy, and security. Do not implement new features. Report pass/fail and required fixes.
-```
+
+```text
 
 ---
 
 ## Handoff — Prompt 08 — Deployment / Tunnel Strategy
 
 ### Completed
+
 - Reviewed existing `docs/deployment.md` (284 lines, previously created by another agent)
 - Added missing **"Run the Gateway Locally"** section (install, venv, uvicorn start, .env setup, local health check)
 - Rewrote the entire file to fix all markdownlint violations:
@@ -2373,30 +2471,38 @@ Review the full project for Alexa certification readiness, privacy, and security
 - Zero lint errors on final check
 
 ### Files changed
+
 - `docs/deployment.md` — rewrote with local run section + all lint fixes
 
 ### Tests/checks run
+
 - `get_errors` on `docs/deployment.md` — no errors after edits
 
 ### Test/check results
+
 - `docs/deployment.md`: 0 lint errors
 
 ### Issues found
+
 - The deployment.md pre-existed but lacked the local gateway run command section
 - Multiple markdownlint violations throughout pre-existing content
 
 ### Issues fixed
+
 - Both gaps fixed in this pass
 
 ### Issues still open
+
 - Actual tunnel not set up — this is documentation only; user must configure tunnel manually
 - Lambda env vars not yet set — user must do this in Alexa Developer Console
 - Prompts 09 (README), 10 (tests), 11 (certification/privacy), 13 (cross-agent reviewer) still pending
 
 ### Recommended next step
+
 Run prompt 09 — README product documentation.
 
 ### Warnings for next agent
+
 - `docs/deployment.md` uses `1. 1. 1.` list numbering style (MD029) — do not change to `1. 2. 3.`
 - Gateway port is `8787` throughout all docs — keep consistent
 - Do NOT change `ENABLE_HOME_CONTROL=false` default in `.env.example`
@@ -2438,16 +2544,20 @@ Check the docs for updates and start the next lowest-numbered pending prompt. De
 ### Tests/checks run
 
 ```bash
+
 git diff --check
 git status --short --untracked-files=all
-```
+
+```text
 
 ### Test/check results
 
 ```text
+
 diff check: clean
 status: unrelated dirty files remain outside prompt 09 scope
-```
+
+```text
 
 ### Next recommended step
 
@@ -2498,6 +2608,7 @@ Proceed to prompt 11 — Certification / Privacy Cleanup.
 ### Next recommended prompt
 
 ```text
+
 Read dev/AGENTS.md, dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, and dev/skills/SKILLS.md.
 
 Work only on: Prompt 11 — Certification / Privacy Cleanup.
@@ -2505,12 +2616,14 @@ Work only on: Prompt 11 — Certification / Privacy Cleanup.
 Role: Reviewer.
 
 Allowed paths:
+
 - docs/
 - README.md
 - dev/MEMORY.md
 - dev/TASKS.md
 - certification notes/report files
-```
+
+```text
 
 ---
 
@@ -2597,14 +2710,17 @@ Review the full project for Alexa certification readiness, privacy, and security
 ### Next recommended prompt
 
 ```text
+
 Fix the skill.json manifest: update description, summary, examplePhrases, and testingInstructions per RF-02 through RF-05 in docs/certification-review.md.
-```
+
+```text
 
 ---
 
 ## Handoff — Prompt 14: Reconciliation Pass (2026-04-30)
 
 ### Completed
+
 - Read dev/MEMORY.md, dev/TASKS.md, dev/ROUTINE.md, dev/skills/SKILLS.md, and the cross-agent review report
 - Confirmed git state: lambda/lambda_function.py full rewrite and all Phase 9 gateway additions are in the working tree but have never been committed
 - Restored dev/SKILLS.md via `git restore dev/SKILLS.md`; removed dev/skills/ directory (Option A chosen)
@@ -2612,6 +2728,7 @@ Fix the skill.json manifest: update description, summary, examplePhrases, and te
 - Updated dev/TASKS.md: changed current_phase to "Phase 9 — awaiting safety review", changed current_status to implemented_uncommitted_pending_review, resolved device_control_allowed contradiction, changed Phase 9 table status to ready_for_review
 
 ### Files changed
+
 - dev/MEMORY.md (phase checklist, Current Development Phase block, Known Issues table: KI-008, KI-009)
 - dev/TASKS.md (Current Phase block, Phase Overview table row 9, Phase 9 yaml status block)
 - dev/SKILLS.md (restored from git; no content change)
@@ -2621,34 +2738,41 @@ Fix the skill.json manifest: update description, summary, examplePhrases, and te
 - dev/report/cross_agent_review_phase8_phase9.md (new — the Phase 13 review report)
 
 ### Tests/checks run
+
 - git status --short
 - git diff --check
 - ls dev/SKILLS.md (confirmed present)
 - ls dev/skills/ (confirmed removed)
 
 ### Test/check results
+
 - git diff --check: PASS (no whitespace errors)
 - dev/SKILLS.md: restored correctly
 - dev/skills/: removed
 - All blocked files (lambda/, gateway/, skill-package/, docs/, tests/) left unmodified in working tree
 
 ### Issues found
+
 - KI-008: Lambda Phase 2 rewrite and all Phase 9 additions are in working tree but never committed — addressed by correcting MEMORY/TASKS records
 - KI-009: dev/SKILLS.md was deleted; five bootstrap files still pointed to original path — fixed by restoring the file
 
 ### Issues fixed
+
 - dev/SKILLS.md bootstrap path break (KI-009): restored
 - MEMORY.md/TASKS.md contradiction on Phase 9 status: resolved
 
 ### Issues still open
+
 - lambda/lambda_function.py full Phase 2 rewrite still uncommitted (KI-008)
 - Phase 9 gateway additions still uncommitted, awaiting safety review (prompt 15)
-- No unit tests for parse_control_intent, call_service, _handle_control
+- No unit tests for parse_control_intent, call_service,_handle_control
 
 ### Recommended next step
+
 Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 before committing any Phase 9 code.
 
 ### Warnings for next agent
+
 - Do NOT commit lambda/ or gateway/ Phase 9 code until prompt 15 safety review passes
 - dev/report/cross_agent_review_phase8_phase9.md is untracked — include it in the reconciliation commit
 - The allowlist (gateway/config/home_control_allowlist.json) ships with placeholder entities; safety review must address this
@@ -2658,6 +2782,7 @@ Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 befor
 ## Handoff
 
 ### Completed
+
 - Added Amazon Bedrock as a first-class LLM provider alongside Ollama in the gateway
 - Created gateway/app/llm/ package with BedrockClient and LLM provider dispatcher
 - Provider selection: profile-level > MODEL_PROVIDER env var > default ollama
@@ -2666,24 +2791,27 @@ Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 befor
 - Existing Ollama flow unchanged; alexa.py now routes through llm_provider.chat()
 
 ### Files changed
+
 - gateway/requirements.txt — added boto3>=1.34,<2
 - gateway/app/config.py — added MODEL_PROVIDER, LLM_FALLBACK_PROVIDER, AWS_REGION, BEDROCK_MODEL_ID, BEDROCK_MAX_TOKENS, BEDROCK_TEMPERATURE, BEDROCK_REQUEST_TIMEOUT_SECONDS
-- gateway/app/llm/__init__.py — new (empty package init)
+- gateway/app/llm/**init**.py — new (empty package init)
 - gateway/app/llm/bedrock_client.py — new BedrockClient class
 - gateway/app/llm/provider.py — new dispatcher with provider selection and fallback
-- gateway/app/routes/alexa.py — _handle_home_summary and _handle_chat now call llm_provider.chat() instead of ollama_client.chat() directly
+- gateway/app/routes/alexa.py — _handle_home_summary and_handle_chat now call llm_provider.chat() instead of ollama_client.chat() directly
 - gateway/config/model_profiles.json — added bedrock-haiku profile
 - gateway/scripts/test_bedrock.py — new local test script
 - gateway/docs/BEDROCK.md — new documentation
 - .env.example — added Bedrock env vars
 
 ### Tests/checks run
+
 - python -m compileall gateway/app
 - gateway started via uvicorn, /api/alexa/message status and home_summary tested
 - gateway/scripts/test_bedrock.py run against real AWS account
 - Fallback message verified with invalid model ID
 
 ### Test/check results
+
 - compileall: all files compiled cleanly, no errors
 - status route: 200 OK, reply correct (Ollama online, HA online, active profile default)
 - home_summary route: 200 OK, reply sanitized voice response returned from Ollama
@@ -2691,24 +2819,29 @@ Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 befor
 - fallback test: PASS — invalid model ID triggers static fallback reply correctly
 
 ### Issues found
+
 - boto3 warns that Python 3.9 support ends April 2026; gateway venv is Python 3.9
 - Bedrock model us.anthropic.claude-3-5-haiku-20241022-v1:0 is flagged as Legacy due to 30 days inactivity
 
 ### Issues fixed
+
 - N/A — this was a net-new addition
 
 ### Issues still open
+
 - Phase 9 safety review still required before committing device control code
 - Python 3.9 deprecation in boto3 (gateway venv should be upgraded to 3.10+)
 - User must re-enable model access in the AWS Bedrock console (or switch to an active model ID)
 
 ### Recommended next step
+
 1. In AWS Bedrock console: re-enable model access for us.anthropic.claude-3-5-haiku-20241022-v1:0, or update BEDROCK_MODEL_ID to a currently active model
 2. Run gateway/scripts/test_bedrock.py again to confirm Bedrock end-to-end
 3. Optionally: upgrade gateway venv to Python 3.10+ to suppress boto3 deprecation warning
 4. Run dev/prompts/15_phase9_safety_review.md before committing Phase 9 device control code
 
 ### Warnings for next agent
+
 - Do NOT commit Phase 9 device control code until prompt 15 safety review passes
 - The Bedrock client does not persist across requests (lazy singleton) — this is intentional and safe
 - Do not hardcode AWS credentials anywhere in the repo
@@ -2718,6 +2851,7 @@ Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 befor
 ## Handoff
 
 ### Completed
+
 - Implemented the Daemon voice persona profile (Phase: Voice Personalization — Daemon)
 - Added `daemon` model profile to gateway config with persona-specific system prompt
 - Added `DaemonIntent` to the Alexa interaction model with 12 sample utterances and `AMAZON.SearchQuery` slot named `query`
@@ -2727,6 +2861,7 @@ Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 befor
 - Mirrored all changes to `HomeAgent/` git subfolder
 
 ### Files changed
+
 - `gateway/config/model_profiles.json` — added `daemon` profile (temperature 0.9, Daemon system prompt, persona/ssml_voice fields)
 - `gateway/app/routes/alexa.py` — added `_handle_daemon_chat()`, daemon mode routing
 - `lambda/lambda_function.py` — added SSML utilities, `_speak_ssml()`, `DaemonIntentHandler`, registered handler
@@ -2737,28 +2872,34 @@ Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 befor
 - `HomeAgent/skill-package/interactionModels/custom/en-US.json` — same DaemonIntent
 
 ### Tests/checks run
+
 - `python3 -c "import ast; ast.parse(open('lambda/lambda_function.py').read())"` — syntax validation
 - `python3 -c "import ast; ast.parse(open('gateway/app/routes/alexa.py').read())"` — syntax validation
 - JSON structure validation for `model_profiles.json` and `en-US.json`
 
 ### Test/check results
+
 - All syntax checks passed
 - `model_profiles.json` has 4 profiles: default, fast, bedrock-haiku, daemon
 - `DaemonIntent` has 12 utterance samples and `query` (AMAZON.SearchQuery) slot
 - All Daemon symbols confirmed present in Lambda
 
 ### Issues found
+
 - None
 
 ### Issues fixed
+
 - None
 
 ### Issues still open
+
 - Phase 9 device control still pending safety review (pre-existing)
 - Daemon does not yet have a dedicated Alexa Skill card design (card_text uses raw LLM reply)
 - Future: Daemon should be able to confirm HA control actions with spicy commentary (requires Phase 2 control to be safely reviewed first)
 
 ### Recommended next step
+
 1. Deploy updated Lambda + interaction model to Alexa Developer Console
 2. Build the interaction model in the console (DaemonIntent must be built before it works)
 3. Test: "Alexa, ask home agent daemon what's going on at home"
@@ -2767,7 +2908,55 @@ Run dev/prompts/15_phase9_safety_review.md with Claude Opus 4.7 or GPT-5.5 befor
 6. Run Phase 9 safety review (prompt 15) before committing device control code
 
 ### Warnings for next agent
+
 - `_speak_ssml()` passes raw SSML to Alexa — ensure LLM replies are always passed through `sanitize_for_voice()` before `_escape_ssml()` to prevent injection via LLM-generated XML
 - Do NOT enable device control through the Daemon path until Phase 9 safety review is complete
 - The `daemon` profile uses the same Ollama model as `default` (deckard-gemma4e4b) — personality is driven entirely by the system prompt
 - Daemon SSML uses `<voice name="Matthew">` — if the skill is tested in a locale where Matthew is unavailable, the voice tag will be ignored by Alexa (graceful degradation)
+
+---
+
+## Handoff
+
+### Completed
+
+- Reverted `docs/placeholders.md` to original prompt content
+- Created new file `docs/alexa-conversations-content.md` with complete generated Alexa Conversations content
+
+### Files changed
+
+- `docs/placeholders.md` — reverted to original prompt (removed generated content)
+- `docs/alexa-conversations-content.md` — new file with complete Alexa Conversations content (slot types, API definitions, utterance sets, responses, dialogs, multimodal responses, custom tasks)
+
+### Tests/checks run
+
+- `python -m json.tool skill-package/interactionModels/custom/en-US.json >/dev/null` (validated current interaction model JSON)
+
+### Test/check results
+
+- Current interaction model JSON validates successfully
+
+### Issues found
+
+- None (content generation and file organization task)
+
+### Issues fixed
+
+- None
+
+### Issues still open
+
+- All existing issues remain (KI-001 through KI-009)
+
+### Commit status
+
+- Not committed (content delivery task, not a phase implementation)
+
+### Recommended next step
+
+- If implementing Alexa Conversations, would require converting skill type and updating interaction model structure (new phase)
+
+### Warnings for next agent
+
+- Generated content includes device control APIs but MVP is read-only per AGENTS.md; device control disabled until Phase 9 safety review
+- Current skill is standard custom type, not Alexa Conversations; conversion would be major architectural change

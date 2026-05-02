@@ -1,6 +1,6 @@
 """Bearer token authentication for the gateway."""
 
-from fastapi import Depends, HTTPException, Request
+from fastapi import HTTPException, Request
 
 from . import config
 

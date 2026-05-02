@@ -12,7 +12,6 @@ from ask_sdk_core.dispatch_components import (
 )
 from ask_sdk_core.handler_input import HandlerInput
 from ask_sdk_core.skill_builder import SkillBuilder
-from ask_sdk_model import Response
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -22,8 +21,8 @@ logger.setLevel(logging.INFO)
 # Configuration
 # ---------------------------------------------------------------------------
 
-GATEWAY_URL = os.environ.get("HOME_AGENT_GATEWAY_URL", "https://homeagent.uxnify.com").rstrip("/")
-GATEWAY_TOKEN = os.environ.get("HOME_AGENT_GATEWAY_TOKEN", "c93026abbe9fedfa50b1e563496e260315d95c103f998a0fe12daf7237ca07cb").strip()
+GATEWAY_URL = os.environ.get("HOME_AGENT_GATEWAY_URL", "").rstrip("/")
+GATEWAY_TOKEN = os.environ.get("HOME_AGENT_GATEWAY_TOKEN", "").strip()
 
 try:
     REQUEST_TIMEOUT_SECONDS = float(os.environ.get("REQUEST_TIMEOUT_SECONDS", "8"))
