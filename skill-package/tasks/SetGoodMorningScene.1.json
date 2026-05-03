@@ -17,6 +17,11 @@
               }
             }
           }
+        },
+        "responses": {
+          "200": {
+            "description": "Task completed successfully"
+          }
         }
       }
     }
