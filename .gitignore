@@ -21,3 +21,6 @@ build/
 venv/
 
 .markdownlint.json
+
+# Claude / Copilot agent settings
+.claude/
